@@ -1,8 +1,15 @@
-# Zakki Thoriq
+<div align="center">
 
-Software developer in Jakarta. I build small tools that work offline and need no install, and I want them to fail loudly. Most of what I ship is a command-line utility, a desktop app, or a small internal system.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img src="assets/hero-light.svg" alt="Zakki Thoriq, software developer" width="880">
+</picture>
 
-A few of them:
+</div>
+
+Most of what I ship is a command-line utility, a desktop app, or a small internal system.
+
+## Selected work
 
 - [GoodAsNew](https://github.com/mhdztr/GoodAsNew): a zero-install, offline desktop app that inspects a used laptop and gives it a green, yellow, or red verdict. It ships as portable binaries and installers for Windows, macOS, and Linux.
 - [smelt](https://github.com/mhdztr/smelt): converts any document to any other in one fast binary, with an optional local GUI and a browser build.
