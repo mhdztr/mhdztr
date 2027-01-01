@@ -3,11 +3,9 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" alt="Zakki Thoriq: small binaries, tactile terminals, and offline tools" width="900"></picture>
 
+<a href="https://linkedin.com/in/zakkithoriq"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-linkedin-dark.svg"><img src="assets/link-linkedin-light.svg" alt="LinkedIn: zakkithoriq" width="350"></picture></a><a href="mailto:zakkithoriq@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-email-dark.svg"><img src="assets/link-email-light.svg" alt="Email: zakkithoriq@gmail.com" width="350"></picture></a>
+
 <br />
-
-<a href="https://linkedin.com/in/zakkithoriq"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-linkedin-dark.svg"><img src="assets/link-linkedin-light.svg" alt="LinkedIn: zakkithoriq" width="148"></picture></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="mailto:zakkithoriq@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-email-dark.svg"><img src="assets/link-email-light.svg" alt="Email: zakkithoriq@gmail.com" width="226"></picture></a>
-
-<br /><br />
 
 <a href="https://github.com/mhdztr/smelt"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/row-smelt-dark.svg"><img src="assets/row-smelt-light.svg" alt="smelt: 20-format single-binary document converter" width="900"></picture></a><br /><br />
 <a href="https://github.com/mhdztr/sweep"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/row-sweep-dark.svg"><img src="assets/row-sweep-light.svg" alt="sweep: Safety-first Linux storage cleaner" width="900"></picture></a><br /><br />

@@ -198,17 +198,23 @@ const ago = (iso) => {
 async function fetchRepoCommits(user, repoName, file) {
   const numWeeks = 12;
   const since = new Date(Date.now() - numWeeks * 7 * 864e5).toISOString();
-  // 1. Live GitHub API (handles GITHUB_TOKEN in Actions)
+  // 1. Live GitHub API (paginated up to 3 pages so repos with >100 commits are exact)
   try {
-    const res = await fetch(
-      `https://api.github.com/repos/${user}/${repoName}/commits?since=${encodeURIComponent(since)}&per_page=100`,
-      { headers }
-    );
-    if (!res.ok) throw new Error(`GitHub API ${res.status} for ${repoName} commits`);
-    const list = await res.json();
-    const dates = list
-      .map((c) => c?.commit?.committer?.date || c?.commit?.author?.date)
-      .filter(Boolean);
+    const dates = [];
+    for (let page = 1; page <= 3; page++) {
+      const res = await fetch(
+        `https://api.github.com/repos/${user}/${repoName}/commits?since=${encodeURIComponent(since)}&per_page=100&page=${page}`,
+        { headers }
+      );
+      if (!res.ok) throw new Error(`GitHub API ${res.status} for ${repoName} commits`);
+      const list = await res.json();
+      if (!Array.isArray(list) || !list.length) break;
+      for (const c of list) {
+        const d = c?.commit?.committer?.date || c?.commit?.author?.date;
+        if (d) dates.push(d);
+      }
+      if (list.length < 100) break;
+    }
     writeFileSync(file, JSON.stringify(dates, null, 1));
     return dates;
   } catch (e) {
@@ -282,23 +288,23 @@ for (const item of cfg.featured || []) {
 
 // ---- SVG builders ----
 
-// Transparent hero (NO background fill)
+// Transparent hero (NO background fill), tightened bottom padding
 const hero = (t) => {
-  const cat = renderAnnoyingCat(t, 10, 52, 5.4);
-  const wm = renderWordmark(t, 114, 64, 7.5, "ZAKKI");
+  const cat = renderAnnoyingCat(t, 10, 44, 5.4);
+  const wm = renderWordmark(t, 114, 56, 7.5, "ZAKKI");
   const braille = renderBraille3d(t, {
     cols: 34,
     rows: 16,
     frames: 24,
     cellW: 8.6,
-    cellH: 14.8,
-    fontSize: 14.2,
+    cellH: 13.8,
+    fontSize: 13.4,
     duration: 6.0,
     x: 632,
-    y: 10,
+    y: 2,
   });
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 248" width="960" height="248" role="img" aria-label="Zakki Thoriq (${esc(cfg.user)}): small binaries, tactile terminals, and offline tools">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 226" width="960" height="226" role="img" aria-label="Zakki Thoriq (${esc(cfg.user)}): small binaries, tactile terminals, and offline tools">
 <style>
 text{font-family:${MONO}}
 ${cat.css}
@@ -306,26 +312,85 @@ ${braille.css}
 </style>
 ${cat.markup}
 ${wm.markup}
-<text x="12" y="172" font-size="16.5" font-weight="400" fill="${t.inkPrimary}">Small binaries, tactile terminals, and offline tools.</text>
-<text x="12" y="202" font-size="13.5" font-weight="400" fill="${t.inkSecondary}">Zakki Thoriq, Indonesia</text>
+<text x="12" y="164" font-size="16.5" font-weight="400" fill="${t.inkPrimary}">Small binaries, tactile terminals, and offline tools.</text>
+<text x="12" y="194" font-size="13.5" font-weight="400" fill="${t.inkSecondary}">Zakki Thoriq, Indonesia</text>
 ${braille.markup}
 </svg>`;
 };
 
-// Transparent logo + username links (NO background fill)
-const linkLinkedIn = (t) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 26" width="148" height="26" role="img" aria-label="LinkedIn: zakkithoriq">
+// Continuous low-opacity procedural ASCII texture across two flush 380x76 halves.
+// Fades softly at all four outer edges and clears cleanly behind the icon + username.
+function renderContactBandTexture(t, side) {
+  const COLS_HALF = 40;
+  const TOTAL_COLS = COLS_HALF * 2;
+  const ROWS = 5;
+  const cellW = 9.5;
+  const cellH = 14.5;
+  const startY = 12;
+  const ramp = "  .,:;-~=+/";
+  const isLight = t.surface === "#F6F8FA";
+  const colOffset = side === "left" ? 0 : COLS_HALF;
+
+  const out = [];
+  for (let r = 0; r < ROWS; r++) {
+    const ry = (startY + r * cellH).toFixed(1);
+    for (let lc = 0; lc < COLS_HALF; lc++) {
+      const col = colOffset + lc;
+      const v =
+        (Math.sin(col * 0.21 + r * 0.55) +
+          Math.cos(col * 0.12 - r * 0.42) +
+          Math.sin((col - r * 2.1) * 0.16) +
+          3) /
+        6;
+      const idx = Math.min(ramp.length - 1, Math.max(0, Math.round(v * (ramp.length - 1))));
+      const ch = ramp[idx];
+      if (ch === " ") continue;
+
+      const edgeX = Math.pow(Math.sin((Math.PI * (col + 0.5)) / TOTAL_COLS), 0.65);
+      const edgeY = Math.pow(Math.sin((Math.PI * (r + 0.5)) / ROWS), 0.55);
+      let op = edgeX * edgeY * (isLight ? 0.42 : 0.40);
+
+      // Clear-zone halo behind LinkedIn (col 20..37) and Email (col 43..68)
+      const inLeftHalo = col >= 20 && col <= 37 && r >= 1 && r <= 3;
+      const inRightHalo = col >= 43 && col <= 68 && r >= 1 && r <= 3;
+      if (inLeftHalo || inRightHalo) continue;
+
+      // Slightly soften glyphs directly bordering the halos
+      const nearLeft = col >= 18.5 && col <= 38.5 && r >= 1 && r <= 3;
+      const nearRight = col >= 41.5 && col <= 69.5 && r >= 1 && r <= 3;
+      if (nearLeft || nearRight) op *= 0.48;
+
+      if (op < 0.05) continue;
+      const isGlint = v > 0.8 && op >= 0.14;
+      const fill = isGlint ? t.accent : t.inkMuted;
+      const finalOp = (isGlint ? op * 0.9 : op).toFixed(2);
+      const tx = (lc * cellW + 4.75).toFixed(1);
+      out.push(`<text x="${tx}" y="${ry}" text-anchor="middle" font-size="12.5" fill="${fill}" opacity="${finalOp}">${esc(ch)}</text>`);
+    }
+  }
+  return `<g aria-hidden="true">${out.join("")}</g>`;
+}
+
+// Transparent logo + username links over the continuous low-opacity ASCII field
+const linkLinkedIn = (t) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 76" width="380" height="76" role="img" aria-label="LinkedIn: zakkithoriq">
 <style>text{font-family:${MONO}}</style>
+${renderContactBandTexture(t, "left")}
+<g transform="translate(204 25)">
 <path d="M4.2 5.5h8.6A1.7 1.7 0 0 1 14.5 7.2v11.6a1.7 1.7 0 0 1-1.7 1.7H4.2a1.7 1.7 0 0 1-1.7-1.7V7.2a1.7 1.7 0 0 1 1.7-1.7Z" fill="none" stroke="${t.inkSecondary}" stroke-width="1.35"/>
 <circle cx="5.7" cy="9.4" r="0.95" fill="${t.inkSecondary}"/>
 <path d="M5.7 11.8v5.4M8.5 17.2v-3.4a1.65 1.65 0 0 1 3.3 0v3.4M8.5 11.8v1.2" fill="none" stroke="${t.inkSecondary}" stroke-width="1.35" stroke-linecap="round"/>
 <text x="23" y="17.5" font-size="13" font-weight="500" fill="${t.inkPrimary}">zakkithoriq</text>
+</g>
 </svg>`;
 
-const linkEmail = (t) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 226 26" width="226" height="26" role="img" aria-label="Email: zakkithoriq@gmail.com">
+const linkEmail = (t) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 76" width="380" height="76" role="img" aria-label="Email: zakkithoriq@gmail.com">
 <style>text{font-family:${MONO}}</style>
+${renderContactBandTexture(t, "right")}
+<g transform="translate(36 25)">
 <rect x="2" y="7" width="16" height="12" rx="2" fill="none" stroke="${t.inkSecondary}" stroke-width="1.35"/>
 <path d="M2.8 8l7.2 5.2L17.2 8" fill="none" stroke="${t.inkSecondary}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="26" y="17.5" font-size="13" font-weight="500" fill="${t.inkPrimary}">zakkithoriq@gmail.com</text>
+</g>
 </svg>`;
 
 // Full-width alternating row: filled project card + transparent 12-week commit bar chart
@@ -411,9 +476,9 @@ for (const [k, t] of Object.entries(themes)) {
 }
 
 const linksHtml = [
-  `<a href="https://linkedin.com/in/zakkithoriq">${pic("link-linkedin", "LinkedIn: zakkithoriq", 148)}</a>`,
-  `<a href="mailto:zakkithoriq@gmail.com">${pic("link-email", "Email: zakkithoriq@gmail.com", 226)}</a>`,
-].join("&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;");
+  `<a href="https://linkedin.com/in/zakkithoriq">${pic("link-linkedin", "LinkedIn: zakkithoriq", 350)}</a>`,
+  `<a href="mailto:zakkithoriq@gmail.com">${pic("link-email", "Email: zakkithoriq@gmail.com", 350)}</a>`,
+].join("");
 
 const rowsHtml = featured
   .map((item) => `<a href="${item.url}">${pic(`row-${item.slug}`, `${item.name}: ${item.summary}`, 900)}</a>`)

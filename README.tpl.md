@@ -3,11 +3,9 @@
 
 {{HERO}}
 
-<br />
-
 {{LINKS}}
 
-<br /><br />
+<br />
 
 {{ROWS}}
 
