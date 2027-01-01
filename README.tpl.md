@@ -9,22 +9,9 @@
 
 <br /><br />
 
-{{LATEST}}
+{{CARDS}}
 
-<br />
-
-{{WORK}}
-
-</div>
-
-<br />
-
-- **Fleet systems:** {{SYSTEMS}} -- internal budget, crewing, certification, and fleet telemetry for Dit. POA (KKP RI).
-- **On the bench:** `flashguard` (safety-first Rust USB/ISO flasher) and `hwaoi-recomp` (clean-room AArch64 decoder and interpreter).
-
-<br />
-
-<div align="center">
+<br /><br />
 
 {{CONTRIBUTIONS}}
 

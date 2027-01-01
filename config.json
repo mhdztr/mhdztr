@@ -15,58 +15,28 @@
     "HTML",
     "CSS"
   ],
-  "showcase": {
-    "groups": [
-      {
-        "id": "terminal",
-        "label": "terminal",
-        "items": [
-          {
-            "name": "smelt",
-            "summary": "20-format single-binary document converter & Crucible TUI",
-            "lang": "rust"
-          },
-          {
-            "name": "sweep",
-            "summary": "Safety-first Linux storage cleaner with animated TUI",
-            "lang": "rust"
-          }
-        ]
-      },
-      {
-        "id": "desktop",
-        "label": "desktop & linux",
-        "items": [
-          {
-            "name": "GoodAsNew",
-            "summary": "Offline second-hand laptop hardware inspector & CLI",
-            "lang": "rust / tauri"
-          },
-          {
-            "name": "screencrag",
-            "summary": "Broken laptop LCD overlay simulator (Linux, Win, macOS)",
-            "lang": "c / c#"
-          },
-          {
-            "name": "hyprcam",
-            "summary": "Frameless tiled V4L2 webcam window for Hyprland",
-            "lang": "python"
-          },
-          {
-            "name": "figforge",
-            "summary": "Patched low-memory Figma Desktop packager for Linux",
-            "lang": "shell / js"
-          }
-        ]
-      }
-    ],
-    "systems": [
-      "SIKAP",
-      "Nakhoda",
-      "Radar-POA",
-      "nautika"
-    ]
-  },
+  "featured": [
+    {
+      "name": "smelt",
+      "summary": "20-format single-binary document converter",
+      "lang": "Rust"
+    },
+    {
+      "name": "sweep",
+      "summary": "Safety-first Linux storage cleaner",
+      "lang": "Rust"
+    },
+    {
+      "name": "GoodAsNew",
+      "summary": "Offline used-laptop hardware inspector",
+      "lang": "Rust / Tauri"
+    },
+    {
+      "name": "screencrag",
+      "summary": "Broken laptop LCD overlay simulator",
+      "lang": "C / C#"
+    }
+  ],
   "blurbs": {
     "smelt": "Melt any document into any other with 20 native formats",
     "sweep": "Safety-first Linux storage cleaner with animated TUI",

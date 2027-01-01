@@ -75,7 +75,7 @@ export function renderSkyline3d(theme, contributions, meta = {}) {
   const gridSpanX = gridMaxX - gridMinX;
   const originX = (W - gridSpanX) / 2 - gridMinX;
   const maxTowerH = 92;
-  const originY = 118; // generous headroom so tallest skyscrapers never clip top border, airy above footer
+  const originY = 128; // clean clearance below top container header
 
   const pt = (wf, df, h = 0) => [originX + wf * dxW + df * dxD, originY + wf * dyW + df * dyD - h];
 
@@ -158,17 +158,8 @@ export function renderSkyline3d(theme, contributions, meta = {}) {
     }
   }
 
-  const leftNotch = `contributions · ${numWeeks} weeks`;
-  const rightNotch = `${total.toLocaleString("en-US")} contributions · ${activeDays} active days`;
-  const leftEnd = Math.round(22 + leftNotch.length * 12 * 0.61 + 8);
-  const rightStart = Math.round(W - 22 - rightNotch.length * 12 * 0.61 - 8);
-  const langs = meta.langsInline ? `${meta.langsInline} · rebuilt every 12h` : "rebuilt every 12h";
-
-  // Open 1px rounded wireframe frame broken at the top notches so ZERO background rect masks GitHub's bg!
-  const framePath = [
-    `M ${leftEnd} 10 H ${rightStart}`,
-    `M ${W - 14} 10 H ${W - 10} Q ${W - 1} 10 ${W - 1} 19 V ${H - 10} Q ${W - 1} ${H - 1} ${W - 10} ${H - 1} H 10 Q 1 ${H - 1} 1 ${H - 10} V 19 Q 1 10 10 10 H 14`,
-  ].join(" ");
+  const leftLabel = "contributions";
+  const rightLabel = `${total.toLocaleString("en-US")} contributions in ${numWeeks} weeks`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${total} GitHub contributions across ${activeDays} active days in the last ${numWeeks} weeks">
 <style>
@@ -177,13 +168,13 @@ text{font-family:${meta.mono}}
 @keyframes bcnPulse{0%,100%{opacity:.35}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.bcn{animation:none;opacity:.85}}
 </style>
-<path d="${framePath}" fill="none" stroke="${theme.hairline}" stroke-width="1.15" stroke-linecap="round"/>
-<text x="20" y="14" font-size="12" font-weight="500" fill="${theme.inkMuted}">${leftNotch}</text>
-<text x="${W - 20}" y="14" text-anchor="end" font-size="12" font-weight="500" fill="${theme.inkMuted}">${rightNotch}</text>
+<rect x="0.75" y="0.75" width="${W - 1.5}" height="${H - 1.5}" rx="12" fill="${theme.surface}" stroke="${theme.hairline}" stroke-width="1.2"/>
+<text x="24" y="32" font-size="12.5" font-weight="500" fill="${theme.inkMuted}">${leftLabel}</text>
+<text x="${W - 24}" y="32" text-anchor="end" font-size="12.5" font-weight="500" fill="${theme.inkMuted}">${rightLabel}</text>
 <g aria-hidden="true">${shapes.join("")}${beacons.join("")}</g>
-<text x="22" y="${H - 16}" font-size="11.5" fill="${theme.inkMuted}">${numWeeks}w ago</text>
-<text x="84" y="${H - 16}" font-size="11.5" fill="${theme.inkFaint}">──────▶</text>
-<text x="148" y="${H - 16}" font-size="11.5" fill="${theme.inkMuted}">today</text>
-<text x="${W - 22}" y="${H - 16}" text-anchor="end" font-size="11.5" fill="${theme.inkMuted}">${langs}</text>
+<text x="24" y="${H - 18}" font-size="11.5" fill="${theme.inkMuted}">${numWeeks}w ago</text>
+<text x="84" y="${H - 18}" font-size="11.5" fill="${theme.inkFaint}">──────▶</text>
+<text x="148" y="${H - 18}" font-size="11.5" fill="${theme.inkMuted}">today</text>
+<text x="${W - 24}" y="${H - 18}" text-anchor="end" font-size="11.5" fill="${theme.inkMuted}">${activeDays} active days</text>
 </svg>`;
 }

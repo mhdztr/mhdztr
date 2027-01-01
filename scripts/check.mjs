@@ -26,13 +26,15 @@ for (const f of files) {
   if (sizeKb > 80) bad(`${full} too large (${sizeKb.toFixed(1)} KB > 80 KB)`);
   const svg = readFileSync(full, "utf8");
   const vbW = Number(svg.match(/viewBox="0 0 (\d+)/)?.[1] || 0);
-  // Fail if any FILLED <rect> spans the full SVG width (open fill="none" wireframe borders are allowed!)
-  for (const m of svg.matchAll(/<rect\b[^>]*width="([^"]+)"[^>]*>/g)) {
-    const tag = m[0];
-    const w = m[1];
-    if (/fill="none"/.test(tag)) continue;
-    if (w === "100%" || Number(w) >= vbW * 0.9) {
-      bad(`${full} contains filled background rect (width="${w}")`);
+  // Enforce strict transparency on hero-* and link-* SVGs; filled containers allowed on card-* and contributions-*.
+  if (/^(hero|link)-/.test(f)) {
+    for (const m of svg.matchAll(/<rect\b[^>]*width="([^"]+)"[^>]*>/g)) {
+      const tag = m[0];
+      const w = m[1];
+      if (/fill="none"/.test(tag)) continue;
+      if (w === "100%" || Number(w) >= vbW * 0.9) {
+        bad(`${full} contains filled background rect (width="${w}")`);
+      }
     }
   }
   if (/@keyframes/.test(svg) && !/prefers-reduced-motion/.test(svg)) {
@@ -78,7 +80,7 @@ try {
     ],
     { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }
   );
-  if (/latest:/.test(out)) ok("build succeeds from cache with no network");
+  if (/featured:/.test(out)) ok("build succeeds from cache with no network");
   else bad("offline build printed no summary");
 } catch (e) {
   bad("offline build failed: " + String(e.stderr || e).split("\n")[0]);

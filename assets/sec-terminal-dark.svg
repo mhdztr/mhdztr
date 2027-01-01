@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 28" width="960" height="28" role="img" aria-label="terminal">
-<style>text{font-family:'DejaVu Sans Mono','Noto Sans Mono','Liberation Mono','Adwaita Mono','Cascadia Mono',ui-monospace,monospace}</style>
-<text x="2" y="20" font-size="12" font-weight="500" fill="#6E7681">terminal</text>
-<line x1="76" y1="16" x2="960" y2="16" stroke="#30363D" stroke-width="1"/>
-</svg>

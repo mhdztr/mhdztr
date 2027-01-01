@@ -9,29 +9,10 @@
 
 <br /><br />
 
-<a href="https://github.com/mhdztr/GoodAsNew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/latest-dark.svg"><img src="assets/latest-light.svg" alt="Latest push: GoodAsNew" width="900"></picture></a>
+<a href="https://github.com/mhdztr/smelt"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-smelt-dark.svg"><img src="assets/card-smelt-light.svg" alt="smelt: 20-format single-binary document converter" width="444"></picture></a>&nbsp;&nbsp;<a href="https://github.com/mhdztr/sweep"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-sweep-dark.svg"><img src="assets/card-sweep-light.svg" alt="sweep: Safety-first Linux storage cleaner" width="444"></picture></a><br />
+<a href="https://github.com/mhdztr/GoodAsNew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-goodasnew-dark.svg"><img src="assets/card-goodasnew-light.svg" alt="GoodAsNew: Offline used-laptop hardware inspector" width="444"></picture></a>&nbsp;&nbsp;<a href="https://github.com/mhdztr/screencrag"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-screencrag-dark.svg"><img src="assets/card-screencrag-light.svg" alt="screencrag: Broken laptop LCD overlay simulator" width="444"></picture></a>
 
-<br />
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/sec-terminal-dark.svg"><img src="assets/sec-terminal-light.svg" alt="terminal" width="900"></picture><br />
-<a href="https://github.com/mhdztr/smelt"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/row-smelt-dark.svg"><img src="assets/row-smelt-light.svg" alt="smelt: 20-format single-binary document converter &amp; Crucible TUI" width="900"></picture></a><br />
-<a href="https://github.com/mhdztr/sweep"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/row-sweep-dark.svg"><img src="assets/row-sweep-light.svg" alt="sweep: Safety-first Linux storage cleaner with animated TUI" width="900"></picture></a><br /><br />
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/sec-desktop-dark.svg"><img src="assets/sec-desktop-light.svg" alt="desktop &amp; linux" width="900"></picture><br />
-<a href="https://github.com/mhdztr/GoodAsNew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/row-goodasnew-dark.svg"><img src="assets/row-goodasnew-light.svg" alt="GoodAsNew: Offline second-hand laptop hardware inspector &amp; CLI" width="900"></picture></a><br />
-<a href="https://github.com/mhdztr/screencrag"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/row-screencrag-dark.svg"><img src="assets/row-screencrag-light.svg" alt="screencrag: Broken laptop LCD overlay simulator (Linux, Win, macOS)" width="900"></picture></a><br />
-<a href="https://github.com/mhdztr/hyprcam"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/row-hyprcam-dark.svg"><img src="assets/row-hyprcam-light.svg" alt="hyprcam: Frameless tiled V4L2 webcam window for Hyprland" width="900"></picture></a><br />
-<a href="https://github.com/mhdztr/figforge"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/row-figforge-dark.svg"><img src="assets/row-figforge-light.svg" alt="figforge: Patched low-memory Figma Desktop packager for Linux" width="900"></picture></a>
-
-</div>
-
-<br />
-
-- **Fleet systems:** [SIKAP](https://github.com/mhdztr/SIKAP) / [Nakhoda](https://github.com/mhdztr/Nakhoda) / [Radar-POA](https://github.com/mhdztr/Radar-POA) / [nautika](https://github.com/mhdztr/nautika) -- internal budget, crewing, certification, and fleet telemetry for Dit. POA (KKP RI).
-- **On the bench:** `flashguard` (safety-first Rust USB/ISO flasher) and `hwaoi-recomp` (clean-room AArch64 decoder and interpreter).
-
-<br />
-
-<div align="center">
+<br /><br />
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/contributions-dark.svg"><img src="assets/contributions-light.svg" alt="20-week 3D contribution skyline" width="900"></picture>
 
