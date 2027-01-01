@@ -33,6 +33,6 @@
 
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/pulse-dark.svg"><img src="assets/pulse-light.svg" alt="17 active days in the last 6 weeks" width="900"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/contributions-dark.svg"><img src="assets/contributions-light.svg" alt="20-week 3D contribution skyline" width="900"></picture>
 
 </div>

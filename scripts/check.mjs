@@ -26,11 +26,13 @@ for (const f of files) {
   if (sizeKb > 80) bad(`${full} too large (${sizeKb.toFixed(1)} KB > 80 KB)`);
   const svg = readFileSync(full, "utf8");
   const vbW = Number(svg.match(/viewBox="0 0 (\d+)/)?.[1] || 0);
-  // Fail if any <rect> spans the full SVG width (no background panels allowed!)
+  // Fail if any FILLED <rect> spans the full SVG width (open fill="none" wireframe borders are allowed!)
   for (const m of svg.matchAll(/<rect\b[^>]*width="([^"]+)"[^>]*>/g)) {
+    const tag = m[0];
     const w = m[1];
+    if (/fill="none"/.test(tag)) continue;
     if (w === "100%" || Number(w) >= vbW * 0.9) {
-      bad(`${full} contains background rect (width="${w}")`);
+      bad(`${full} contains filled background rect (width="${w}")`);
     }
   }
   if (/@keyframes/.test(svg) && !/prefers-reduced-motion/.test(svg)) {

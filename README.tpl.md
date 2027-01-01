@@ -26,6 +26,6 @@
 
 <div align="center">
 
-{{PULSE}}
+{{CONTRIBUTIONS}}
 
 </div>

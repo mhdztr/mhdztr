@@ -1,9 +1,11 @@
-// Generates 3 transparent SVG pairs in assets/ (dark + light) that float
-// directly on GitHub's native #0d1117 / #ffffff background with zero boxes.
+// Generates transparent SVG pairs in assets/ (dark + light) that float directly
+// on GitHub's native #0d1117 / #ffffff background using open 1px wireframe containers
+// (fill="none"), a chunky smelt-style pixel cat, 3D Braille wireframe, and 3D skyscraper contributions.
 // Run: node scripts/build.mjs
 import { writeFileSync, readFileSync, readdirSync, unlinkSync, mkdirSync } from "node:fs";
 import { renderBraille3d } from "./ascii3d.mjs";
 import { renderWordmark, renderAnnoyingCat } from "./pixel-art.mjs";
+import { renderSkyline3d } from "./skyline3d.mjs";
 
 const themes = {
   dark: {
@@ -12,7 +14,29 @@ const themes = {
     inkMuted: "#6E7681",
     inkFaint: "#3D444D",
     hairline: "#30363D",
+    hairlineHot: "#6E4C2B",
     accent: "#E09145",
+    catBody: "#A0A8B3",
+    catShade: "#6E7681",
+    catBelly: "#C2C8D0",
+    catFace: "#161B22",
+    catEye: "#F0F6FC",
+    gridTile: "#262C36",
+    towerEdge: "#0D1117",
+    towerMono: {
+      top: "#7A828C",
+      left: "#4A525D",
+      right: "#2B313A",
+      rim: "#98A1AC",
+      tick: "#161B22",
+    },
+    towerAccent: {
+      top: "#F2B066",
+      left: "#E09145",
+      right: "#9E591F",
+      rim: "#FFD29D",
+      tick: "#6B3810",
+    },
   },
   light: {
     inkPrimary: "#1F2328",
@@ -20,7 +44,29 @@ const themes = {
     inkMuted: "#6E7781",
     inkFaint: "#B8C0C9",
     hairline: "#D0D7DE",
+    hairlineHot: "#D4A373",
     accent: "#BC4C00",
+    catBody: "#57606A",
+    catShade: "#424A53",
+    catBelly: "#8C959F",
+    catFace: "#24292F",
+    catEye: "#F6F8FA",
+    gridTile: "#DCE1E7",
+    towerEdge: "#FFFFFF",
+    towerMono: {
+      top: "#9AA2AC",
+      left: "#B8C0C9",
+      right: "#717A85",
+      rim: "#6E7781",
+      tick: "#FFFFFF",
+    },
+    towerAccent: {
+      top: "#E08438",
+      left: "#BC4C00",
+      right: "#8A3600",
+      rim: "#F0A96A",
+      tick: "#FFE0C2",
+    },
   },
 };
 
@@ -58,6 +104,75 @@ async function cached(url, file, fallback) {
   }
 }
 
+async function fetchContributions(user, file) {
+  // 1. Prefer GraphQL when GITHUB_TOKEN is available (exact daily counts)
+  if (process.env.GITHUB_TOKEN) {
+    try {
+      const query = `query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount contributionLevel}}}}}}`;
+      const res = await fetch("https://api.github.com/graphql", {
+        method: "POST",
+        headers: { ...headers, "Content-Type": "application/json" },
+        body: JSON.stringify({ query, variables: { login: user } }),
+      });
+      if (!res.ok) throw new Error(`GraphQL ${res.status}`);
+      const json = await res.json();
+      const weeks = json?.data?.user?.contributionsCollection?.contributionCalendar?.weeks || [];
+      const lvlMap = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
+      const days = weeks
+        .flatMap((w) => w.contributionDays)
+        .map((d) => ({ date: d.date, count: d.contributionCount, level: lvlMap[d.contributionLevel] ?? 0 }))
+        .sort((a, b) => a.date.localeCompare(b.date));
+      if (days.length) {
+        writeFileSync(file, JSON.stringify(days, null, 1));
+        return days;
+      }
+    } catch (e) {
+      console.warn("GraphQL contributions failed:", e.message);
+    }
+  }
+
+  // 2. Public HTML calendar endpoint (no API rate limit, includes exact tooltip counts!)
+  try {
+    const res = await fetch(`https://github.com/users/${user}/contributions`, {
+      headers: { "User-Agent": "profile-build" },
+    });
+    if (!res.ok) throw new Error(`Contributions page ${res.status}`);
+    const html = await res.text();
+    const countsById = new Map();
+    for (const m of html.matchAll(/<tool-tip[^>]*for="([^"]+)"[^>]*>([^<]+)<\/tool-tip>/g)) {
+      const id = m[1];
+      const txt = m[2].trim();
+      const numMatch = txt.match(/^(\d[\d,]*)\s+contribution/);
+      countsById.set(id, numMatch ? Number(numMatch[1].replace(/,/g, "")) : 0);
+    }
+    const days = [];
+    for (const m of html.matchAll(/<td\b[^>]*>/g)) {
+      const tag = m[0];
+      const dm = tag.match(/data-date="(\d{4}-\d{2}-\d{2})"/);
+      if (!dm) continue;
+      const lm = tag.match(/data-level="(\d)"/);
+      const im = tag.match(/id="([^"]+)"/);
+      const level = lm ? Number(lm[1]) : 0;
+      const count = im && countsById.has(im[1]) ? countsById.get(im[1]) : level;
+      days.push({ date: dm[1], count, level });
+    }
+    if (days.length) {
+      days.sort((a, b) => a.date.localeCompare(b.date));
+      writeFileSync(file, JSON.stringify(days, null, 1));
+      return days;
+    }
+  } catch (e) {
+    console.warn("Public contributions fetch failed, using cache:", e.message);
+  }
+
+  // 3. Offline cache fallback
+  try {
+    return JSON.parse(readFileSync(file, "utf8"));
+  } catch {
+    return [];
+  }
+}
+
 const repos = await cached(
   `https://api.github.com/users/${cfg.user}/repos?per_page=100&sort=pushed`,
   "data/repos.json",
@@ -65,12 +180,7 @@ const repos = await cached(
 );
 if (!repos.length) throw new Error("No repo data and no cache");
 
-const events = await cached(
-  `https://api.github.com/users/${cfg.user}/events/public?per_page=100`,
-  "data/events.json",
-  []
-);
-
+const contributions = await fetchContributions(cfg.user, "data/contributions.json");
 const byName = new Map(repos.map((r) => [r.name, r]));
 
 const ago = (iso) => {
@@ -107,30 +217,11 @@ const langShort = (name) =>
   ({ JavaScript: "js", TypeScript: "ts", Python: "py" }[name] || name.toLowerCase());
 const langsInline = topLangs.map(([n]) => langShort(n)).join(" / ");
 
-// Activity: public events per day for the last 6 weeks (42 days)
-const DAYS = 42;
-const perDay = new Map();
-for (const e of events) {
-  if (e.type !== "WatchEvent") {
-    const d = e.created_at.slice(0, 10);
-    perDay.set(d, (perDay.get(d) || 0) + 1);
-  }
-}
-const today = new Date();
-today.setUTCHours(0, 0, 0, 0);
-const cellsData = [];
-for (let i = DAYS - 1; i >= 0; i--) {
-  const d = new Date(today - i * 864e5);
-  cellsData.push({ d, n: perDay.get(d.toISOString().slice(0, 10)) || 0 });
-}
-const activeDays = cellsData.filter((c) => c.n > 0).length;
-const maxN = Math.max(1, ...cellsData.map((c) => c.n));
-
-// ---- transparent SVG builders (NO background rects!) ----
+// ---- transparent SVG builders (ZERO opaque background rects!) ----
 
 const hero = (t) => {
-  const cat = renderAnnoyingCat(t, 6, 48, { fontSize: 13.5, lineH: 16.5, duration: 6.6 });
-  const wm = renderWordmark(t, 152, 68, 7.5, "ZAKKI");
+  const cat = renderAnnoyingCat(t, 10, 56, 5.4);
+  const wm = renderWordmark(t, 114, 68, 7.5, "ZAKKI");
   const braille = renderBraille3d(t, {
     cols: 34,
     rows: 16,
@@ -140,10 +231,10 @@ const hero = (t) => {
     fontSize: 14.2,
     duration: 6.0,
     x: 632,
-    y: 14,
+    y: 12,
   });
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 264" width="960" height="264" role="img" aria-label="Zakki Thoriq (${esc(cfg.user)}): small binaries, tactile terminals, and offline tools">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 256" width="960" height="256" role="img" aria-label="Zakki Thoriq (${esc(cfg.user)}): small binaries, tactile terminals, and offline tools">
 <style>
 text{font-family:${MONO}}
 ${cat.css}
@@ -151,28 +242,39 @@ ${braille.css}
 </style>
 ${cat.markup}
 ${wm.markup}
-<text x="12" y="182" font-size="16.5" font-weight="400" fill="${t.inkPrimary}">Small binaries, tactile terminals, and offline tools.</text>
-<text x="12" y="212" font-size="13.5" font-weight="400" fill="${t.inkSecondary}">Zakki Thoriq · Indonesia · Rust, Linux, and CLI craft</text>
+<text x="12" y="176" font-size="16.5" font-weight="400" fill="${t.inkPrimary}">Small binaries, tactile terminals, and offline tools.</text>
+<text x="12" y="206" font-size="13.5" font-weight="400" fill="${t.inkSecondary}">Zakki Thoriq · Indonesia · Rust, Linux, and CLI craft</text>
 ${braille.markup}
 </svg>`;
 };
 
 const latestStrip = (t) => {
-  const nameX = 76;
+  const W = 960;
+  const H = 64;
+  const nameX = 24;
   const estNameW = latest.name.length * 15 * 0.62;
   const arrowX = Math.round(nameX + estNameW + 18);
   const blurbX = arrowX + 54;
   const blurbTxt = clip(latest.blurb, 64);
 
+  const leftNotch = "latest";
+  const rightNotch = `pushed ${latest.pushedAgo}`;
+  const leftEnd = Math.round(22 + leftNotch.length * 12 * 0.61 + 8);
+  const rightStart = Math.round(W - 22 - rightNotch.length * 12 * 0.61 - 8);
+  const framePath = [
+    `M ${leftEnd} 10 H ${rightStart}`,
+    `M ${W - 14} 10 H ${W - 10} Q ${W - 1} 10 ${W - 1} 19 V ${H - 10} Q ${W - 1} ${H - 1} ${W - 10} ${H - 1} H 10 Q 1 ${H - 1} 1 ${H - 10} V 19 Q 1 10 10 10 H 14`,
+  ].join(" ");
+
   const flowFrames = ["·──▶", "─·─▶", "──·▶", "───▶"];
   const flowMarkup = flowFrames
     .map(
       (f, i) =>
-        `<text class="lw lw${i}" x="${arrowX}" y="35" font-size="13.5" font-weight="600" fill="${t.accent}">${f}</text>`
+        `<text class="lw lw${i}" x="${arrowX}" y="42" font-size="13.5" font-weight="600" fill="${t.accent}">${f}</text>`
     )
     .join("");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 56" width="960" height="56" role="img" aria-label="Latest push: ${esc(latest.name)} - ${esc(latest.blurb)}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Latest push: ${esc(latest.name)} - ${esc(latest.blurb)}">
 <style>
 text{font-family:${MONO}}
 .lw{opacity:0;animation:lwLoop 1.6s steps(1,end) infinite}
@@ -180,39 +282,13 @@ text{font-family:${MONO}}
 .lw0{animation-delay:0s;opacity:1}.lw1{animation-delay:.4s}.lw2{animation-delay:.8s}.lw3{animation-delay:1.2s}
 @media (prefers-reduced-motion:reduce){.lw{animation:none;opacity:0}.lw3{opacity:1}}
 </style>
-<line x1="0" y1="1" x2="960" y2="1" stroke="${t.hairline}" stroke-width="1"/>
-<rect x="2" y="20" width="2.5" height="20" rx="1.2" fill="${t.accent}"/>
-<text x="16" y="35" font-size="12.5" fill="${t.inkMuted}">latest</text>
-<text x="${nameX}" y="35" font-size="15" font-weight="600" fill="${t.inkPrimary}">${esc(latest.name)}</text>
+<path d="${framePath}" fill="none" stroke="${t.hairlineHot}" stroke-width="1.15" stroke-linecap="round"/>
+<text x="20" y="14" font-size="12" font-weight="500" fill="${t.accent}">${leftNotch}</text>
+<text x="${W - 20}" y="14" text-anchor="end" font-size="12" font-weight="500" fill="${t.inkMuted}">${esc(rightNotch)}</text>
+<rect x="11" y="27" width="2.5" height="20" rx="1.2" fill="${t.accent}"/>
+<text x="${nameX}" y="42" font-size="15.5" font-weight="600" fill="${t.inkPrimary}">${esc(latest.name)}</text>
 ${flowMarkup}
-<text x="${blurbX}" y="35" font-size="13.5" fill="${t.inkSecondary}">${esc(blurbTxt)}</text>
-<text x="958" y="35" text-anchor="end" font-size="12.5" fill="${t.inkMuted}">pushed ${esc(latest.pushedAgo)}</text>
-</svg>`;
-};
-
-const pulse = (t) => {
-  const bx = 122;
-  const bw = 4;
-  const gap = 2.5;
-  const base = 38;
-  const maxH = 18;
-  const bars = cellsData
-    .map((c, i) => {
-      const ratio = c.n / maxN;
-      const h = c.n === 0 ? 2 : Math.max(4, Math.round(4 + (maxH - 4) * ratio));
-      const fill =
-        c.n === 0 ? t.inkFaint : ratio >= 0.7 ? t.accent : ratio >= 0.35 ? t.inkPrimary : t.inkSecondary;
-      const op = c.n === 0 ? 0.5 : 0.72 + 0.28 * ratio;
-      return `<rect x="${(bx + i * (bw + gap)).toFixed(1)}" y="${(base - h).toFixed(1)}" width="${bw}" height="${h}" rx="1" fill="${fill}" opacity="${op.toFixed(2)}"/>`;
-    })
-    .join("");
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 54" width="960" height="54" role="img" aria-label="${activeDays} active days in the last 6 weeks; ${esc(langsInline)}">
-<style>text{font-family:${MONO}}</style>
-<line x1="0" y1="1" x2="960" y2="1" stroke="${t.hairline}" stroke-width="1"/>
-<text x="2" y="35" font-size="12.5" fill="${t.inkMuted}">last 6 weeks</text>
-${bars}
-<text x="958" y="35" text-anchor="end" font-size="12.5" fill="${t.inkMuted}">${activeDays} active days · ${esc(langsInline)} · rebuilt every 12h</text>
+<text x="${blurbX}" y="42" font-size="13.5" fill="${t.inkSecondary}">${esc(blurbTxt)}</text>
 </svg>`;
 };
 
@@ -232,7 +308,7 @@ const linkEmail = (t) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2
 <text x="26" y="17.5" font-size="13" font-weight="500" fill="${t.inkPrimary}">zakkithoriq@gmail.com</text>
 </svg>`;
 
-// ---- borderless group headers & clickable smelt-style rows ----
+// ---- open 1px wireframe group headers & framed clickable project rows ----
 const sectionHeader = (t, label) => {
   const estW = Math.round(label.length * 12 * 0.62);
   const lineX = estW + 16;
@@ -246,13 +322,15 @@ const sectionHeader = (t, label) => {
 const projectRow = (t, item) => {
   const isHot = item.name === latest.name;
   const markerFill = isHot ? t.accent : t.inkFaint;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 32" width="960" height="32" role="img" aria-label="${esc(item.name)}: ${esc(item.summary)}">
+  const borderColor = isHot ? t.hairlineHot : t.hairline;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 40" width="960" height="40" role="img" aria-label="${esc(item.name)}: ${esc(item.summary)}">
 <style>text{font-family:${MONO}}</style>
-<text x="2" y="20.5" font-size="11" fill="${markerFill}">▪</text>
-<text x="22" y="21" font-size="14.5" font-weight="600" fill="${t.inkPrimary}">${esc(item.name)}</text>
-<text x="162" y="21" font-size="13.5" fill="${t.inkSecondary}">${esc(clip(item.summary, 58))}</text>
-<text x="856" y="21" text-anchor="end" font-size="12.5" fill="${t.inkMuted}">${esc(item.lang)}</text>
-<text x="958" y="21" text-anchor="end" font-size="12.5" fill="${t.inkMuted}">${esc(item.updated)}</text>
+<rect x="1" y="3" width="958" height="34" rx="7" fill="none" stroke="${borderColor}" stroke-width="1.1"/>
+<text x="16" y="24" font-size="11" fill="${markerFill}">▪</text>
+<text x="36" y="24.5" font-size="14.5" font-weight="600" fill="${t.inkPrimary}">${esc(item.name)}</text>
+<text x="176" y="24.5" font-size="13.5" fill="${t.inkSecondary}">${esc(clip(item.summary, 58))}</text>
+<text x="852" y="24.5" text-anchor="end" font-size="12.5" fill="${t.inkMuted}">${esc(item.lang)}</text>
+<text x="942" y="24.5" text-anchor="end" font-size="12.5" fill="${t.inkMuted}">${esc(item.updated)}</text>
 </svg>`;
 };
 
@@ -288,7 +366,6 @@ const pic = (name, alt, w) =>
 for (const [k, t] of Object.entries(themes)) {
   writeFileSync(`assets/hero-${k}.svg`, hero(t));
   writeFileSync(`assets/latest-${k}.svg`, latestStrip(t));
-  writeFileSync(`assets/pulse-${k}.svg`, pulse(t));
   writeFileSync(`assets/link-linkedin-${k}.svg`, linkLinkedIn(t));
   writeFileSync(`assets/link-email-${k}.svg`, linkEmail(t));
   for (const g of groups) {
@@ -297,6 +374,10 @@ for (const [k, t] of Object.entries(themes)) {
       writeFileSync(`assets/row-${item.slug}-${k}.svg`, projectRow(t, item));
     }
   }
+  writeFileSync(
+    `assets/contributions-${k}.svg`,
+    renderSkyline3d(t, contributions, { weeks: 20, langsInline, mono: MONO })
+  );
 }
 
 const linksHtml = [
@@ -320,7 +401,16 @@ const out = readFileSync("README.tpl.md", "utf8")
   .replace("{{LATEST}}", `<a href="${latest.url}">${pic("latest", `Latest push: ${latest.name}`, 900)}</a>`)
   .replace("{{WORK}}", workHtml)
   .replace("{{SYSTEMS}}", systemsLinks)
-  .replace("{{PULSE}}", pic("pulse", `${activeDays} active days in the last 6 weeks`, 900));
+  .replace("{{CONTRIBUTIONS}}", pic("contributions", "20-week 3D contribution skyline", 900));
 
 writeFileSync("README.md", out);
-console.log("latest:", latest.name, "| groups:", groups.map((g) => `${g.id}(${g.items.length})`).join(", "), "| langs:", langsInline, "| activeDays:", activeDays);
+console.log(
+  "latest:",
+  latest.name,
+  "| contribDays:",
+  contributions.length,
+  "| groups:",
+  groups.map((g) => `${g.id}(${g.items.length})`).join(", "),
+  "| langs:",
+  langsInline
+);

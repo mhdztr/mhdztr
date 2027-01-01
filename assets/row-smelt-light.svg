@@ -1,8 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 32" width="960" height="32" role="img" aria-label="smelt: 20-format single-binary document converter &amp; Crucible TUI">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 40" width="960" height="40" role="img" aria-label="smelt: 20-format single-binary document converter &amp; Crucible TUI">
 <style>text{font-family:'DejaVu Sans Mono','Noto Sans Mono','Liberation Mono','Adwaita Mono','Cascadia Mono',ui-monospace,monospace}</style>
-<text x="2" y="20.5" font-size="11" fill="#B8C0C9">▪</text>
-<text x="22" y="21" font-size="14.5" font-weight="600" fill="#1F2328">smelt</text>
-<text x="162" y="21" font-size="13.5" fill="#59636E">20-format single-binary document converter &amp; Crucible TUI</text>
-<text x="856" y="21" text-anchor="end" font-size="12.5" fill="#6E7781">rust</text>
-<text x="958" y="21" text-anchor="end" font-size="12.5" fill="#6E7781">today</text>
+<rect x="1" y="3" width="958" height="34" rx="7" fill="none" stroke="#D0D7DE" stroke-width="1.1"/>
+<text x="16" y="24" font-size="11" fill="#B8C0C9">▪</text>
+<text x="36" y="24.5" font-size="14.5" font-weight="600" fill="#1F2328">smelt</text>
+<text x="176" y="24.5" font-size="13.5" fill="#59636E">20-format single-binary document converter &amp; Crucible TUI</text>
+<text x="852" y="24.5" text-anchor="end" font-size="12.5" fill="#6E7781">rust</text>
+<text x="942" y="24.5" text-anchor="end" font-size="12.5" fill="#6E7781">today</text>
 </svg>
