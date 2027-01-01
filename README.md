@@ -5,35 +5,29 @@
 
 <br />
 
-[GitHub](https://github.com/mhdztr) &nbsp;·&nbsp; [LinkedIn](https://linkedin.com/in/zakkithoriq) &nbsp;·&nbsp; [Email](mailto:zakkithoriq@gmail.com) &nbsp;·&nbsp; [PyPI (smelt)](https://pypi.org/project/smelt-doc/) &nbsp;·&nbsp; [PyPI (sweep)](https://pypi.org/project/sweep-linux/)
+<a href="https://linkedin.com/in/zakkithoriq"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-linkedin-dark.svg"><img src="assets/link-linkedin-light.svg" alt="LinkedIn: zakkithoriq" width="148"></picture></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="mailto:zakkithoriq@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/link-email-dark.svg"><img src="assets/link-email-light.svg" alt="Email: zakkithoriq@gmail.com" width="226"></picture></a>
 
-<br />
+<br /><br />
 
 <a href="https://github.com/mhdztr/GoodAsNew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/latest-dark.svg"><img src="assets/latest-light.svg" alt="Latest push: GoodAsNew" width="900"></picture></a>
 
+<br />
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/sec-terminal-dark.svg"><img src="assets/sec-terminal-light.svg" alt="terminal" width="900"></picture><br />
+<a href="https://github.com/mhdztr/smelt"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/row-smelt-dark.svg"><img src="assets/row-smelt-light.svg" alt="smelt: 20-format single-binary document converter &amp; Crucible TUI" width="900"></picture></a><br />
+<a href="https://github.com/mhdztr/sweep"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/row-sweep-dark.svg"><img src="assets/row-sweep-light.svg" alt="sweep: Safety-first Linux storage cleaner with animated TUI" width="900"></picture></a><br /><br />
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/sec-desktop-dark.svg"><img src="assets/sec-desktop-light.svg" alt="desktop &amp; linux" width="900"></picture><br />
+<a href="https://github.com/mhdztr/GoodAsNew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/row-goodasnew-dark.svg"><img src="assets/row-goodasnew-light.svg" alt="GoodAsNew: Offline second-hand laptop hardware inspector &amp; CLI" width="900"></picture></a><br />
+<a href="https://github.com/mhdztr/screencrag"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/row-screencrag-dark.svg"><img src="assets/row-screencrag-light.svg" alt="screencrag: Broken laptop LCD overlay simulator (Linux, Win, macOS)" width="900"></picture></a><br />
+<a href="https://github.com/mhdztr/hyprcam"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/row-hyprcam-dark.svg"><img src="assets/row-hyprcam-light.svg" alt="hyprcam: Frameless tiled V4L2 webcam window for Hyprland" width="900"></picture></a><br />
+<a href="https://github.com/mhdztr/figforge"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/row-figforge-dark.svg"><img src="assets/row-figforge-light.svg" alt="figforge: Patched low-memory Figma Desktop packager for Linux" width="900"></picture></a>
+
 </div>
 
-### CLIs & TUIs
+<br />
 
-| tool | what it does | try | updated |
-| :--- | :--- | :--- | :--- |
-| [**smelt**](https://github.com/mhdztr/smelt) | 20-format single-binary document converter and Crucible TUI | `uvx --from smelt-doc smelt` | today |
-| [**sweep**](https://github.com/mhdztr/sweep) | Safety-first Linux storage cleaner with animated TUI | `uvx --from sweep-linux sweep` | today |
-| [**GoodAsNew**](https://github.com/mhdztr/GoodAsNew) | Offline used-laptop hardware inspector and companion CLI | `goodasnew --full` | today |
-| [**screencrag**](https://github.com/mhdztr/screencrag) | Cross-platform broken laptop LCD simulator and CLI/IPC | `screencrag --mode Natural` | 7d ago |
-| [**hyprcam**](https://github.com/mhdztr/hyprcam) | Frameless tiled V4L2 webcam window for Hyprland | `pip install hyprcam` | 25d ago |
-| [**figforge**](https://github.com/mhdztr/figforge) | Linux patcher and AppImage/deb/rpm packager for Figma Desktop | `./build.sh` | 6d ago |
-
-### Systems & other work
-
-- [SIKAP](https://github.com/mhdztr/SIKAP) / [Nakhoda](https://github.com/mhdztr/Nakhoda) / [Radar-POA](https://github.com/mhdztr/Radar-POA) / [nautika](https://github.com/mhdztr/nautika): internal budget, crewing, certification, and fleet telemetry systems for Dit. POA (KKP RI).
-- On the bench: `flashguard` (safety-first Rust USB/ISO flasher TUI) and `hwaoi-recomp` (clean-room AArch64 decoder and interpreter).
-
-### How I build
-
-- Single binaries over runtime glue, offline-first, zero telemetry.
-- Conservative by default: explicit plans and confirmation gates before anything destructive.
-- Calm terminals that respect `NO_COLOR`, plain ASCII fallbacks, and reduced motion.
+- **Fleet systems:** [SIKAP](https://github.com/mhdztr/SIKAP) / [Nakhoda](https://github.com/mhdztr/Nakhoda) / [Radar-POA](https://github.com/mhdztr/Radar-POA) / [nautika](https://github.com/mhdztr/nautika) -- internal budget, crewing, certification, and fleet telemetry for Dit. POA (KKP RI).
+- **On the bench:** `flashguard` (safety-first Rust USB/ISO flasher) and `hwaoi-recomp` (clean-room AArch64 decoder and interpreter).
 
 <br />
 

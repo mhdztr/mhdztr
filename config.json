@@ -16,36 +16,48 @@
     "CSS"
   ],
   "showcase": {
-    "clis": [
+    "groups": [
       {
-        "name": "smelt",
-        "summary": "20-format single-binary document converter and Crucible TUI",
-        "try": "uvx --from smelt-doc smelt"
+        "id": "terminal",
+        "label": "terminal",
+        "items": [
+          {
+            "name": "smelt",
+            "summary": "20-format single-binary document converter & Crucible TUI",
+            "lang": "rust"
+          },
+          {
+            "name": "sweep",
+            "summary": "Safety-first Linux storage cleaner with animated TUI",
+            "lang": "rust"
+          }
+        ]
       },
       {
-        "name": "sweep",
-        "summary": "Safety-first Linux storage cleaner with animated TUI",
-        "try": "uvx --from sweep-linux sweep"
-      },
-      {
-        "name": "GoodAsNew",
-        "summary": "Offline used-laptop hardware inspector and companion CLI",
-        "try": "goodasnew --full"
-      },
-      {
-        "name": "screencrag",
-        "summary": "Cross-platform broken laptop LCD simulator and CLI/IPC",
-        "try": "screencrag --mode Natural"
-      },
-      {
-        "name": "hyprcam",
-        "summary": "Frameless tiled V4L2 webcam window for Hyprland",
-        "try": "pip install hyprcam"
-      },
-      {
-        "name": "figforge",
-        "summary": "Linux patcher and AppImage/deb/rpm packager for Figma Desktop",
-        "try": "./build.sh"
+        "id": "desktop",
+        "label": "desktop & linux",
+        "items": [
+          {
+            "name": "GoodAsNew",
+            "summary": "Offline second-hand laptop hardware inspector & CLI",
+            "lang": "rust / tauri"
+          },
+          {
+            "name": "screencrag",
+            "summary": "Broken laptop LCD overlay simulator (Linux, Win, macOS)",
+            "lang": "c / c#"
+          },
+          {
+            "name": "hyprcam",
+            "summary": "Frameless tiled V4L2 webcam window for Hyprland",
+            "lang": "python"
+          },
+          {
+            "name": "figforge",
+            "summary": "Patched low-memory Figma Desktop packager for Linux",
+            "lang": "shell / js"
+          }
+        ]
       }
     ],
     "systems": [

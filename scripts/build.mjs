@@ -216,21 +216,59 @@ ${bars}
 </svg>`;
 };
 
-// ---- Markdown tables ----
-const cliRows = (cfg.showcase?.clis || [])
-  .map((item) => {
-    const repo = byName.get(item.name);
-    const url = repo?.html_url || `https://github.com/${cfg.user}/${item.name}`;
-    const updated = repo ? ago(repo.pushed_at) : "github";
-    return `| [**${item.name}**](${url}) | ${item.summary} | \`${item.try}\` | ${updated} |`;
-  })
-  .join("\n");
+// ---- contact icon + username SVGs (transparent, zero box) ----
+const linkLinkedIn = (t) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 26" width="148" height="26" role="img" aria-label="LinkedIn: zakkithoriq">
+<style>text{font-family:${MONO}}</style>
+<path d="M4.2 5.5h8.6A1.7 1.7 0 0 1 14.5 7.2v11.6a1.7 1.7 0 0 1-1.7 1.7H4.2a1.7 1.7 0 0 1-1.7-1.7V7.2a1.7 1.7 0 0 1 1.7-1.7Z" fill="none" stroke="${t.inkSecondary}" stroke-width="1.35"/>
+<circle cx="5.7" cy="9.4" r="0.95" fill="${t.inkSecondary}"/>
+<path d="M5.7 11.8v5.4M8.5 17.2v-3.4a1.65 1.65 0 0 1 3.3 0v3.4M8.5 11.8v1.2" fill="none" stroke="${t.inkSecondary}" stroke-width="1.35" stroke-linecap="round"/>
+<text x="23" y="17.5" font-size="13" font-weight="500" fill="${t.inkPrimary}">zakkithoriq</text>
+</svg>`;
 
-const cliTable = [
-  "| tool | what it does | try | updated |",
-  "| :--- | :--- | :--- | :--- |",
-  cliRows,
-].join("\n");
+const linkEmail = (t) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 226 26" width="226" height="26" role="img" aria-label="Email: zakkithoriq@gmail.com">
+<style>text{font-family:${MONO}}</style>
+<rect x="2" y="7" width="16" height="12" rx="2" fill="none" stroke="${t.inkSecondary}" stroke-width="1.35"/>
+<path d="M2.8 8l7.2 5.2L17.2 8" fill="none" stroke="${t.inkSecondary}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="26" y="17.5" font-size="13" font-weight="500" fill="${t.inkPrimary}">zakkithoriq@gmail.com</text>
+</svg>`;
+
+// ---- borderless group headers & clickable smelt-style rows ----
+const sectionHeader = (t, label) => {
+  const estW = Math.round(label.length * 12 * 0.62);
+  const lineX = estW + 16;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 28" width="960" height="28" role="img" aria-label="${esc(label)}">
+<style>text{font-family:${MONO}}</style>
+<text x="2" y="20" font-size="12" font-weight="500" fill="${t.inkMuted}">${esc(label)}</text>
+<line x1="${lineX}" y1="16" x2="960" y2="16" stroke="${t.hairline}" stroke-width="1"/>
+</svg>`;
+};
+
+const projectRow = (t, item) => {
+  const isHot = item.name === latest.name;
+  const markerFill = isHot ? t.accent : t.inkFaint;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 32" width="960" height="32" role="img" aria-label="${esc(item.name)}: ${esc(item.summary)}">
+<style>text{font-family:${MONO}}</style>
+<text x="2" y="20.5" font-size="11" fill="${markerFill}">▪</text>
+<text x="22" y="21" font-size="14.5" font-weight="600" fill="${t.inkPrimary}">${esc(item.name)}</text>
+<text x="162" y="21" font-size="13.5" fill="${t.inkSecondary}">${esc(clip(item.summary, 58))}</text>
+<text x="856" y="21" text-anchor="end" font-size="12.5" fill="${t.inkMuted}">${esc(item.lang)}</text>
+<text x="958" y="21" text-anchor="end" font-size="12.5" fill="${t.inkMuted}">${esc(item.updated)}</text>
+</svg>`;
+};
+
+// ---- showcase data ----
+const groups = (cfg.showcase?.groups || []).map((g) => ({
+  ...g,
+  items: g.items.map((item) => {
+    const repo = byName.get(item.name);
+    return {
+      ...item,
+      slug: item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+      url: repo?.html_url || `https://github.com/${cfg.user}/${item.name}`,
+      updated: repo ? ago(repo.pushed_at) : "github",
+    };
+  }),
+}));
 
 const systemsLinks = (cfg.showcase?.systems || [])
   .map((name) => {
@@ -251,14 +289,38 @@ for (const [k, t] of Object.entries(themes)) {
   writeFileSync(`assets/hero-${k}.svg`, hero(t));
   writeFileSync(`assets/latest-${k}.svg`, latestStrip(t));
   writeFileSync(`assets/pulse-${k}.svg`, pulse(t));
+  writeFileSync(`assets/link-linkedin-${k}.svg`, linkLinkedIn(t));
+  writeFileSync(`assets/link-email-${k}.svg`, linkEmail(t));
+  for (const g of groups) {
+    writeFileSync(`assets/sec-${g.id}-${k}.svg`, sectionHeader(t, g.label));
+    for (const item of g.items) {
+      writeFileSync(`assets/row-${item.slug}-${k}.svg`, projectRow(t, item));
+    }
+  }
 }
+
+const linksHtml = [
+  `<a href="https://linkedin.com/in/zakkithoriq">${pic("link-linkedin", "LinkedIn: zakkithoriq", 148)}</a>`,
+  `<a href="mailto:zakkithoriq@gmail.com">${pic("link-email", "Email: zakkithoriq@gmail.com", 226)}</a>`,
+].join("&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;");
+
+const workHtml = groups
+  .map((g) => {
+    const head = pic(`sec-${g.id}`, g.label, 900);
+    const rows = g.items
+      .map((item) => `<a href="${item.url}">${pic(`row-${item.slug}`, `${item.name}: ${item.summary}`, 900)}</a>`)
+      .join("<br />\n");
+    return `${head}<br />\n${rows}`;
+  })
+  .join("<br /><br />\n");
 
 const out = readFileSync("README.tpl.md", "utf8")
   .replace("{{HERO}}", pic("hero", "Zakki Thoriq: small binaries, tactile terminals, and offline tools", 900))
+  .replace("{{LINKS}}", linksHtml)
   .replace("{{LATEST}}", `<a href="${latest.url}">${pic("latest", `Latest push: ${latest.name}`, 900)}</a>`)
-  .replace("{{CLI_TABLE}}", cliTable)
+  .replace("{{WORK}}", workHtml)
   .replace("{{SYSTEMS}}", systemsLinks)
   .replace("{{PULSE}}", pic("pulse", `${activeDays} active days in the last 6 weeks`, 900));
 
 writeFileSync("README.md", out);
-console.log("latest:", latest.name, "| langs:", langsInline, "| activeDays:", activeDays);
+console.log("latest:", latest.name, "| groups:", groups.map((g) => `${g.id}(${g.items.length})`).join(", "), "| langs:", langsInline, "| activeDays:", activeDays);

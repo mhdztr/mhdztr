@@ -5,28 +5,22 @@
 
 <br />
 
-[GitHub](https://github.com/mhdztr) &nbsp;·&nbsp; [LinkedIn](https://linkedin.com/in/zakkithoriq) &nbsp;·&nbsp; [Email](mailto:zakkithoriq@gmail.com) &nbsp;·&nbsp; [PyPI (smelt)](https://pypi.org/project/smelt-doc/) &nbsp;·&nbsp; [PyPI (sweep)](https://pypi.org/project/sweep-linux/)
+{{LINKS}}
 
-<br />
+<br /><br />
 
 {{LATEST}}
 
+<br />
+
+{{WORK}}
+
 </div>
 
-### CLIs & TUIs
+<br />
 
-{{CLI_TABLE}}
-
-### Systems & other work
-
-- {{SYSTEMS}}: internal budget, crewing, certification, and fleet telemetry systems for Dit. POA (KKP RI).
-- On the bench: `flashguard` (safety-first Rust USB/ISO flasher TUI) and `hwaoi-recomp` (clean-room AArch64 decoder and interpreter).
-
-### How I build
-
-- Single binaries over runtime glue, offline-first, zero telemetry.
-- Conservative by default: explicit plans and confirmation gates before anything destructive.
-- Calm terminals that respect `NO_COLOR`, plain ASCII fallbacks, and reduced motion.
+- **Fleet systems:** {{SYSTEMS}} -- internal budget, crewing, certification, and fleet telemetry for Dit. POA (KKP RI).
+- **On the bench:** `flashguard` (safety-first Rust USB/ISO flasher) and `hwaoi-recomp` (clean-room AArch64 decoder and interpreter).
 
 <br />
 

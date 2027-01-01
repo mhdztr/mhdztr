@@ -57,7 +57,7 @@ console.log("renders (rsvg-convert)");
 for (const f of files) {
   try {
     const png = execFileSync("rsvg-convert", [`assets/${f}`]);
-    if (png.length < 500) bad(`${f} renders almost empty`);
+    if (png.length < 200) bad(`${f} renders almost empty (${png.length}B)`);
   } catch {
     bad(`${f} failed to render`);
   }
