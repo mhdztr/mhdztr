@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 56" width="960" height="56" role="img" aria-label="Latest push: GoodAsNew - Offline used-laptop hardware inspector and companion CLI">
+<style>
+text{font-family:'DejaVu Sans Mono','Noto Sans Mono','Liberation Mono','Adwaita Mono','Cascadia Mono',ui-monospace,monospace}
+.lw{opacity:0;animation:lwLoop 1.6s steps(1,end) infinite}
+@keyframes lwLoop{0%{opacity:1}25%,100%{opacity:0}}
+.lw0{animation-delay:0s;opacity:1}.lw1{animation-delay:.4s}.lw2{animation-delay:.8s}.lw3{animation-delay:1.2s}
+@media (prefers-reduced-motion:reduce){.lw{animation:none;opacity:0}.lw3{opacity:1}}
+</style>
+<line x1="0" y1="1" x2="960" y2="1" stroke="#D0D7DE" stroke-width="1"/>
+<rect x="2" y="20" width="2.5" height="20" rx="1.2" fill="#BC4C00"/>
+<text x="16" y="35" font-size="12.5" fill="#6E7781">latest</text>
+<text x="76" y="35" font-size="15" font-weight="600" fill="#1F2328">GoodAsNew</text>
+<text class="lw lw0" x="178" y="35" font-size="13.5" font-weight="600" fill="#BC4C00">·──▶</text><text class="lw lw1" x="178" y="35" font-size="13.5" font-weight="600" fill="#BC4C00">─·─▶</text><text class="lw lw2" x="178" y="35" font-size="13.5" font-weight="600" fill="#BC4C00">──·▶</text><text class="lw lw3" x="178" y="35" font-size="13.5" font-weight="600" fill="#BC4C00">───▶</text>
+<text x="232" y="35" font-size="13.5" fill="#59636E">Offline used-laptop hardware inspector and companion CLI</text>
+<text x="958" y="35" text-anchor="end" font-size="12.5" fill="#6E7781">pushed today</text>
+</svg>

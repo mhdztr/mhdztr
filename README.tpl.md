@@ -5,24 +5,33 @@
 
 <br />
 
-**[LinkedIn](https://linkedin.com/in/zakkithoriq)** &nbsp;·&nbsp; **[Email](mailto:zakkithoriq@gmail.com)** &nbsp;·&nbsp; **[GitHub](https://github.com/mhdztr)**
+[GitHub](https://github.com/mhdztr) &nbsp;·&nbsp; [LinkedIn](https://linkedin.com/in/zakkithoriq) &nbsp;·&nbsp; [Email](mailto:zakkithoriq@gmail.com) &nbsp;·&nbsp; [PyPI (smelt)](https://pypi.org/project/smelt-doc/) &nbsp;·&nbsp; [PyPI (sweep)](https://pypi.org/project/sweep-linux/)
 
 <br />
 
-{{NOW}}
+{{LATEST}}
 
 </div>
 
-## Recently shipped
+### CLIs & TUIs
 
-{{TILES}}
+{{CLI_TABLE}}
 
-## Telemetry
+### Systems & other work
+
+- {{SYSTEMS}}: internal budget, crewing, certification, and fleet telemetry systems for Dit. POA (KKP RI).
+- On the bench: `flashguard` (safety-first Rust USB/ISO flasher TUI) and `hwaoi-recomp` (clean-room AArch64 decoder and interpreter).
+
+### How I build
+
+- Single binaries over runtime glue, offline-first, zero telemetry.
+- Conservative by default: explicit plans and confirmation gates before anything destructive.
+- Calm terminals that respect `NO_COLOR`, plain ASCII fallbacks, and reduced motion.
+
+<br />
 
 <div align="center">
 
-{{TELEMETRY}}
+{{PULSE}}
 
 </div>
-
-<sub>Active on {{DAYS}} days in the last 6 weeks. Rebuilt every 12 hours from the GitHub API.</sub>

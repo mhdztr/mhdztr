@@ -1,6 +1,5 @@
 {
   "user": "mhdztr",
-  "count": 4,
   "hide": [
     "mhdztr",
     "wppnri",
@@ -16,31 +15,58 @@
     "HTML",
     "CSS"
   ],
-  "blurbs": {
-    "smelt": "Melt any document into any other. 20 native formats & TUI.",
-    "sweep": "Safety-first Linux storage cleaner with animated TUI.",
-    "GoodAsNew": "Offline used-laptop hardware inspector & companion CLI.",
-    "screencrag": "Cross-platform broken laptop LCD simulator + CLI/IPC.",
-    "hyprcam": "Frameless tiled V4L2 webcam for Hyprland & OBS.",
-    "figforge": "Linux packager & low-memory runner for Figma Desktop.",
-    "SIKAP": "Budget, procurement, HR & asset system for Dit. POA.",
-    "Nakhoda": "Crewing, competency & certification system for Dit. POA.",
-    "Radar-POA": "Executive fleet telemetry dashboard for Dit. POA.",
-    "nautika": "Fleet operations monitoring & reporting dashboard.",
-    "sonora-player": "Smart Java music player with audio fingerprinting."
+  "showcase": {
+    "clis": [
+      {
+        "name": "smelt",
+        "summary": "20-format single-binary document converter and Crucible TUI",
+        "try": "uvx --from smelt-doc smelt"
+      },
+      {
+        "name": "sweep",
+        "summary": "Safety-first Linux storage cleaner with animated TUI",
+        "try": "uvx --from sweep-linux sweep"
+      },
+      {
+        "name": "GoodAsNew",
+        "summary": "Offline used-laptop hardware inspector and companion CLI",
+        "try": "goodasnew --full"
+      },
+      {
+        "name": "screencrag",
+        "summary": "Cross-platform broken laptop LCD simulator and CLI/IPC",
+        "try": "screencrag --mode Natural"
+      },
+      {
+        "name": "hyprcam",
+        "summary": "Frameless tiled V4L2 webcam window for Hyprland",
+        "try": "pip install hyprcam"
+      },
+      {
+        "name": "figforge",
+        "summary": "Linux patcher and AppImage/deb/rpm packager for Figma Desktop",
+        "try": "./build.sh"
+      }
+    ],
+    "systems": [
+      "SIKAP",
+      "Nakhoda",
+      "Radar-POA",
+      "nautika"
+    ]
   },
-  "tags": {
-    "smelt": "cli · tui · pypi",
-    "sweep": "cli · tui · linux",
-    "GoodAsNew": "cli · desktop · offline",
-    "screencrag": "cli · wayland/x11",
-    "hyprcam": "cli · hyprland · pypi",
-    "figforge": "linux · appimage/deb",
-    "SIKAP": "apps-script · finance",
-    "Nakhoda": "apps-script · crewing",
-    "Radar-POA": "apps-script · dashboard",
-    "nautika": "dashboard · reporting",
-    "sonora-player": "desktop · java"
+  "blurbs": {
+    "smelt": "Melt any document into any other with 20 native formats",
+    "sweep": "Safety-first Linux storage cleaner with animated TUI",
+    "GoodAsNew": "Offline used-laptop hardware inspector and companion CLI",
+    "screencrag": "Cross-platform broken laptop LCD simulator and CLI/IPC",
+    "hyprcam": "Frameless tiled V4L2 webcam window for Hyprland",
+    "figforge": "Linux patcher and AppImage/deb/rpm packager for Figma Desktop",
+    "SIKAP": "Budget, procurement, HR, and asset system for Dit. POA",
+    "Nakhoda": "Crewing, competency, and certification system for Dit. POA",
+    "Radar-POA": "Executive fleet telemetry dashboard for Dit. POA",
+    "nautika": "Fleet operations monitoring and reporting dashboard",
+    "sonora-player": "Smart Java music player with audio fingerprinting"
   },
   "repoMeta": {
     "smelt": {
