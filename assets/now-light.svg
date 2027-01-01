@@ -1,40 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 170" width="1200" height="170" role="img" aria-label="In the workshop: smelt — Convert any document to any other.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 148" width="1200" height="148" role="img" aria-label="In the workshop: GoodAsNew">
 <style>
-text{font-family:'Helvetica Neue','Segoe UI',Helvetica,Arial,'Liberation Sans',sans-serif}
-.s1{animation:fl 8s ease-in-out infinite}.s2{animation:fl 9s ease-in-out -4s infinite}
-@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@media (prefers-reduced-motion:reduce){.s1,.s2{animation:none}}
+text{font-family:'JetBrains Mono','Fira Code','Cascadia Code','SF Mono',ui-monospace,'DejaVu Sans Mono',monospace}
+.fw{opacity:0;animation:fwLoop 1.2s steps(1,end) infinite}
+@keyframes fwLoop{0%{opacity:1}25%,100%{opacity:0}}
+.fw0{animation-delay:0s;opacity:1}.fw1{animation-delay:.3s}.fw2{animation-delay:.6s}.fw3{animation-delay:.9s}
+@media (prefers-reduced-motion:reduce){.fw{animation:none;opacity:0}.fw0{opacity:1}}
 </style>
-<rect width="1200" height="170" rx="22" fill="#FFFFFF" stroke="rgba(0,0,0,0.08)" stroke-width="1.5"/>
-<clipPath id="nc"><rect width="1200" height="170" rx="22"/></clipPath>
-<g clip-path="url(#nc)">
-  <defs>
-<pattern id="b1p" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="scale(1)">
-<g fill="none" stroke="#111113" stroke-width="1.4" stroke-linecap="round">
-<ellipse cx="32" cy="15" rx="8.5" ry="15"/><ellipse cx="32" cy="49" rx="8.5" ry="15"/>
-<ellipse cx="15" cy="32" rx="15" ry="8.5"/><ellipse cx="49" cy="32" rx="15" ry="8.5"/>
-<circle cx="32" cy="32" r="3.2"/>
-</g>
-<g fill="#111113"><circle cx="0" cy="0" r="2"/><circle cx="64" cy="0" r="2"/><circle cx="0" cy="64" r="2"/><circle cx="64" cy="64" r="2"/>
-<circle cx="32" cy="3" r="1.3"/><circle cx="32" cy="61" r="1.3"/><circle cx="3" cy="32" r="1.3"/><circle cx="61" cy="32" r="1.3"/></g>
-</pattern>
-<linearGradient id="b1g" x1="1" y1="0.5" x2="0" y2="0.5"><stop offset="0" stop-color="#fff"/><stop offset="0.72" stop-color="#000"/></linearGradient>
-<mask id="b1m"><rect width="1200" height="170" fill="url(#b1g)"/></mask>
-</defs>
-<rect width="1200" height="170" fill="url(#b1p)" opacity="0.05" mask="url(#b1m)"/>
-  <!-- Minimalist drafting / toolmaker accents on right -->
-  <g transform="translate(870 0)">
-    <g class="s1"><circle cx="120" cy="85" r="66" fill="#EFEFF2" stroke="rgba(0,0,0,0.08)" stroke-width="1.5"/></g>
-    <g class="s2"><rect x="30" y="55" width="70" height="70" rx="20" fill="#FFFFFF" stroke="rgba(0,0,0,0.08)" stroke-width="1.5"/><circle cx="65" cy="90" r="14" fill="none" stroke="#2C2C30" stroke-width="2"/><circle cx="65" cy="90" r="4" fill="#2C2C30"/></g>
-  </g>
-</g>
-<!-- Left content -->
-<text x="54" y="47" font-size="16" font-weight="600" fill="#686870">In the workshop <tspan font-weight="400" fill="#686870"> · Rust · pushed today</tspan></text>
-<text x="52" y="104" font-size="54" font-weight="700" letter-spacing="-2" fill="#111113">smelt</text>
-<text x="54" y="142" font-size="19" font-weight="400" fill="#686870">Convert any document to any other.</text>
-<!-- Action disc on right -->
-<g transform="translate(1120 85)">
-  <circle cx="0" cy="0" r="28" fill="#111113" stroke="rgba(0,0,0,0.08)" stroke-width="1.5"/>
-  <path d="M-7 7 L7 -7 M-3 -7 H7 V3" stroke="#F2F2F5" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
+<rect width="1200" height="148" rx="14" fill="#FCFBF8"/>
+<rect x="0.75" y="0.75" width="1198.5" height="146.5" rx="13.5" fill="none" stroke="#DDD7CC" stroke-width="1.5"/>
+<!-- Surgical accent active rail (smelt signature) -->
+<rect x="20" y="24" width="4" height="100" rx="2" fill="#C8681C"/>
+
+<text x="48" y="42" font-size="11.5" font-weight="600" letter-spacing="1.6" fill="#756E64">IN THE WORKSHOP</text>
+<text x="1164" y="42" text-anchor="end" font-size="12" fill="#756E64">pushed today</text>
+
+<g transform="translate(46 54) scale(1.05)" aria-hidden="true">
+      <rect x="5" y="7" width="28" height="19" rx="2.5" fill="#ECE8DF" stroke="#756E64" stroke-width="1.5"/>
+      <rect x="8" y="10" width="22" height="13" rx="1.2" fill="#1C1916"/>
+      <path d="M13 17 L17 20.5 L25 13" fill="none" stroke="#C8681C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="2" y="27" width="34" height="3.5" rx="1.5" fill="#756E64"/>
+    </g>
+<text x="102" y="83" font-size="34" font-weight="700" fill="#181613">GoodAsNew</text>
+<text class="fw fw0" x="316" y="79" font-size="17" font-weight="700" fill="#C8681C">▓▓▓▶</text><text class="fw fw1" x="316" y="79" font-size="17" font-weight="700" fill="#C8681C">▒▓▓▶</text><text class="fw fw2" x="316" y="79" font-size="17" font-weight="700" fill="#C8681C">░▒▓▶</text><text class="fw fw3" x="316" y="79" font-size="17" font-weight="700" fill="#C8681C">▓░▒▶</text>
+<rect x="1028" y="56" width="80" height="28" rx="5" fill="#C8681C"/><text x="1068.0" y="74.3" text-anchor="middle" font-size="12" font-weight="700" fill="#FCFBF8">R U S T</text>
+<text x="1164" y="79" text-anchor="end" font-size="22" font-weight="500" fill="#756E64">↗</text>
+
+<text x="48" y="122" font-size="14.5" fill="#403C36">Offline used-laptop hardware inspector &amp; companion CLI.  ·  cli · desktop · offline</text>
 </svg>

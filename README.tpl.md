@@ -3,13 +3,11 @@
 
 {{HERO}}
 
-</div>
-
-I like tools that do one thing well such as command-line utilities, desktop apps, and the occasional system that helps a team get its work done. Always doing stuff I guess (occasionally).
+<br />
 
 **[LinkedIn](https://linkedin.com/in/zakkithoriq)** &nbsp;·&nbsp; **[Email](mailto:zakkithoriq@gmail.com)** &nbsp;·&nbsp; **[GitHub](https://github.com/mhdztr)**
 
-<div align="center">
+<br />
 
 {{NOW}}
 
@@ -19,14 +17,12 @@ I like tools that do one thing well such as command-line utilities, desktop apps
 
 {{TILES}}
 
-## How I spend my time
+## Telemetry
 
 <div align="center">
 
-{{LANGS}}
-
-{{ACTIVITY}}
+{{TELEMETRY}}
 
 </div>
 
-<sub>Active on {{DAYS}} of the last 6 weeks. Everything above rebuilds itself from the GitHub API every 12 hours.</sub>
+<sub>Active on {{DAYS}} days in the last 6 weeks. Rebuilt every 12 hours from the GitHub API.</sub>

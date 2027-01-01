@@ -1,12 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
-<style>text{font-family:'Helvetica Neue','Segoe UI',Helvetica,Arial,'Liberation Sans',sans-serif}</style>
-<rect width="1280" height="640" fill="#0A0A0C"/>
-<circle cx="1060" cy="180" r="160" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2" stroke-dasharray="6 8"/>
-<rect x="960" y="320" width="220" height="220" rx="44" fill="#141416" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
-<circle cx="1070" cy="430" r="40" fill="none" stroke="#D1D1D6" stroke-width="3"/>
-<circle cx="1070" cy="430" r="8" fill="#D1D1D6"/>
-<text x="80" y="120" font-size="24" font-weight="600" letter-spacing="1" fill="#D1D1D6">Rust</text>
-<text x="76" y="320" font-size="160" font-weight="700" letter-spacing="-4" fill="#F2F2F5">sweep</text>
-<text x="80" y="410" font-size="32" font-weight="400" fill="#8A8A93">Linux storage cleaner that asks before it deletes.</text>
-<text x="80" y="560" font-size="24" font-weight="500" fill="#D1D1D6">github.com/mhdztr</text>
+<style>text{font-family:'JetBrains Mono','Fira Code','Cascadia Code','SF Mono',ui-monospace,'DejaVu Sans Mono',monospace}</style>
+<defs><pattern id="sp" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#26231F" opacity="0.6"/></pattern></defs>
+<rect width="1280" height="640" fill="#11100E"/>
+<rect width="1280" height="640" fill="url(#sp)"/>
+<rect x="28" y="28" width="1224" height="584" rx="20" fill="none" stroke="#2B2823" stroke-width="2"/>
+<rect x="28" y="96" width="5" height="190" rx="2.5" fill="#E89B4C"/>
+
+<text x="80" y="96" font-size="18" font-weight="600" letter-spacing="2" fill="#E89B4C">R U S T</text>
+<g transform="translate(930 172) scale(5.2)" aria-hidden="true">
+      <text x="19" y="12" text-anchor="middle" font-size="11" font-weight="700" fill="#847D72">/</text>
+      <text x="19" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#F3EDE2">_/|_</text>
+      <text x="19" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#C5BEB2">/||||\</text>
+      <text x="31" y="11" text-anchor="middle" font-size="9" fill="#E89B4C">✦</text>
+    </g>
+<text x="76" y="270" font-size="104" font-weight="700" fill="#F3EDE2">sweep</text>
+<text x="80" y="346" font-size="26" fill="#C5BEB2">Safety-first Linux disk cleanup CLI and Ratatui TUI</text>
+<text x="80" y="384" font-size="26" fill="#847D72">with tiered risk gates, dry-run scans, and scriptable…</text>
+
+<line x1="80" y1="504" x2="1200" y2="504" stroke="#2B2823" stroke-width="1.5"/>
+<text x="80" y="556" font-size="22" fill="#847D72"><tspan fill="#E89B4C">$</tspan> github.com/mhdztr/sweep</text>
+<text x="1200" y="556" text-anchor="end" font-size="20" fill="#4C4740">M H D Z T R</text>
 </svg>

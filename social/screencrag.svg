@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+<style>text{font-family:'JetBrains Mono','Fira Code','Cascadia Code','SF Mono',ui-monospace,'DejaVu Sans Mono',monospace}</style>
+<defs><pattern id="sp" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#26231F" opacity="0.6"/></pattern></defs>
+<rect width="1280" height="640" fill="#11100E"/>
+<rect width="1280" height="640" fill="url(#sp)"/>
+<rect x="28" y="28" width="1224" height="584" rx="20" fill="none" stroke="#2B2823" stroke-width="2"/>
+<rect x="28" y="96" width="5" height="190" rx="2.5" fill="#E89B4C"/>
+
+<text x="80" y="96" font-size="18" font-weight="600" letter-spacing="2" fill="#E89B4C">C</text>
+<g transform="translate(930 172) scale(5.2)" aria-hidden="true">
+      <rect x="4" y="6" width="30" height="21" rx="2.5" fill="#201D19" stroke="#847D72" stroke-width="1.5"/>
+      <rect x="7" y="9" width="12" height="15" fill="#4C4740" opacity="0.22"/>
+      <rect x="19" y="9" width="12" height="15" fill="#0C0B09"/>
+      <line x1="19" y1="8.5" x2="19" y2="24.5" stroke="#E89B4C" stroke-width="2"/>
+      <line x1="23" y1="9" x2="23" y2="24" stroke="#847D72" stroke-width="0.9" opacity="0.5"/>
+      <rect x="15" y="28" width="8" height="3" rx="1" fill="#847D72"/>
+    </g>
+<text x="76" y="270" font-size="84" font-weight="700" fill="#F3EDE2">screencrag</text>
+<text x="80" y="346" font-size="26" fill="#C5BEB2">Realistic broken laptop LCD overlay simulator for</text>
+<text x="80" y="384" font-size="26" fill="#847D72">Linux (Wayland/X11), Windows, and macOS with CLI/IPC…</text>
+
+<line x1="80" y1="504" x2="1200" y2="504" stroke="#2B2823" stroke-width="1.5"/>
+<text x="80" y="556" font-size="22" fill="#847D72"><tspan fill="#E89B4C">$</tspan> github.com/mhdztr/screencrag</text>
+<text x="1200" y="556" text-anchor="end" font-size="20" fill="#4C4740">M H D Z T R</text>
+</svg>

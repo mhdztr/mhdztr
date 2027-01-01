@@ -2,69 +2,128 @@
   "user": "mhdztr",
   "count": 4,
   "hide": [
-    "mhdztr"
+    "mhdztr",
+    "wppnri",
+    "ticketid",
+    "t1-upnext",
+    "upnext-backend",
+    "upnext-backend-true",
+    "Final-Project",
+    "Dealer-Project-With-Javascript--Mini-Project-TSC-Back-End",
+    "TSC-KSM-Android-Backend-Basic"
   ],
   "ignoreLangs": [
     "HTML",
     "CSS"
   ],
   "blurbs": {
-    "smelt": "Convert any document to any other.",
-    "sweep": "Storage cleaning that asks first.",
-    "SIKAP": "Finance and budget tracking.",
-    "Nakhoda": "Crew management on the web.",
-    "sonora-player": "A smart desktop music player."
+    "smelt": "Melt any document into any other. 20 native formats & TUI.",
+    "sweep": "Safety-first Linux storage cleaner with animated TUI.",
+    "GoodAsNew": "Offline used-laptop hardware inspector & companion CLI.",
+    "screencrag": "Cross-platform broken laptop LCD simulator + CLI/IPC.",
+    "hyprcam": "Frameless tiled V4L2 webcam for Hyprland & OBS.",
+    "figforge": "Linux packager & low-memory runner for Figma Desktop.",
+    "SIKAP": "Budget, procurement, HR & asset system for Dit. POA.",
+    "Nakhoda": "Crewing, competency & certification system for Dit. POA.",
+    "Radar-POA": "Executive fleet telemetry dashboard for Dit. POA.",
+    "nautika": "Fleet operations monitoring & reporting dashboard.",
+    "sonora-player": "Smart Java music player with audio fingerprinting."
+  },
+  "tags": {
+    "smelt": "cli · tui · pypi",
+    "sweep": "cli · tui · linux",
+    "GoodAsNew": "cli · desktop · offline",
+    "screencrag": "cli · wayland/x11",
+    "hyprcam": "cli · hyprland · pypi",
+    "figforge": "linux · appimage/deb",
+    "SIKAP": "apps-script · finance",
+    "Nakhoda": "apps-script · crewing",
+    "Radar-POA": "apps-script · dashboard",
+    "nautika": "dashboard · reporting",
+    "sonora-player": "desktop · java"
   },
   "repoMeta": {
     "smelt": {
-      "description": "Convert any document to any other. One fast binary.",
+      "description": "Fast single-binary document converter built on a normalized intermediate model, with a Crucible TUI, local GUI, and WASM bindings.",
       "topics": [
         "rust",
         "cli",
+        "tui",
         "document-conversion",
-        "pandoc-alternative"
+        "wasm"
       ]
     },
     "sweep": {
-      "description": "Linux storage cleaner that asks before it deletes.",
+      "description": "Safety-first Linux disk cleanup CLI and Ratatui TUI with tiered risk gates, dry-run scans, and scriptable JSON output.",
       "topics": [
         "rust",
         "cli",
+        "tui",
         "linux",
         "disk-cleaner"
       ]
     },
+    "GoodAsNew": {
+      "description": "Lightweight, zero-install, offline second-hand laptop inspector and companion CLI for Windows, macOS, and Linux.",
+      "topics": [
+        "rust",
+        "cli",
+        "tauri",
+        "hardware-diagnostics",
+        "offline"
+      ]
+    },
+    "screencrag": {
+      "description": "Realistic broken laptop LCD overlay simulator for Linux (Wayland/X11), Windows, and macOS with CLI/IPC controls.",
+      "topics": [
+        "c",
+        "cli",
+        "wayland",
+        "linux",
+        "cross-platform"
+      ]
+    },
+    "hyprcam": {
+      "description": "Frameless, tiled webcam window for Hyprland with live settings, V4L2 CLI overrides, and OBS-friendly capture.",
+      "topics": [
+        "python",
+        "cli",
+        "hyprland",
+        "webcam",
+        "v4l2"
+      ]
+    },
     "Nakhoda": {
-      "description": "Crew management web app on Google Apps Script.",
+      "description": "Crewing, competency, and STCW-F certification management for Indonesia's patrol fleet (Dit. POA / KKP RI).",
       "topics": [
         "javascript",
         "google-apps-script",
         "crew-management"
       ]
     },
-    "sonora-player": {
-      "description": "Smart Java music player with audio fingerprinting.",
-      "topics": [
-        "java",
-        "music-player",
-        "audio-fingerprinting",
-        "swing"
-      ]
-    },
     "SIKAP": {
-      "description": "Finance, budget and personnel system.",
+      "description": "Budget, procurement, HR, and BMN inventory system on Google Apps Script for Dit. POA / KKP RI.",
       "topics": [
-        "html",
+        "apps-script",
         "finance",
         "budgeting"
       ]
     },
     "nautika": {
-      "description": "Monitoring and reporting dashboard.",
+      "description": "Fleet operations monitoring and reporting dashboard for the Directorate of Fleet Operations Control (POA).",
       "topics": [
-        "html",
         "dashboard",
-        "reporting"
+        "reporting",
+        "operations"
+      ]
+    },
+    "sonora-player": {
+      "description": "Smart Java music player with audio fingerprinting, recommendations, and real-time visualization.",
+      "topics": [
+        "java",
+        "music-player",
+        "audio-fingerprinting",
+        "swing"
       ]
     }
   }
