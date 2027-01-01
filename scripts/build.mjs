@@ -3,7 +3,8 @@
 //   2. 2x2 filled project containers (#161b22 dark / #f6f8fa light)
 //   3. Filled 3D isometric skyscraper contribution cityscape
 // Run: node scripts/build.mjs
-import { writeFileSync, readFileSync, readdirSync, unlinkSync, mkdirSync } from "node:fs";
+import { writeFileSync, readFileSync, readdirSync, unlinkSync, mkdirSync, existsSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { renderBraille3d } from "./ascii3d.mjs";
 import { renderWordmark, renderAnnoyingCat } from "./pixel-art.mjs";
 import { renderSkyline3d } from "./skyline3d.mjs";
@@ -17,6 +18,8 @@ const themes = {
     inkFaint: "#3D444D",
     hairline: "#30363D",
     accent: "#E09145",
+    barMid: "#586270",
+    barLow: "#303844",
     catBody: "#A0A8B3",
     catShade: "#6E7681",
     catBelly: "#C2C8D0",
@@ -47,6 +50,8 @@ const themes = {
     inkFaint: "#B8C0C9",
     hairline: "#D0D7DE",
     accent: "#BC4C00",
+    barMid: "#7D8793",
+    barLow: "#C6CDD5",
     catBody: "#57606A",
     catShade: "#424A53",
     catBelly: "#8C959F",
@@ -190,15 +195,90 @@ const ago = (iso) => {
   return d < 1 ? "today" : d < 30 ? `${d}d ago` : d < 365 ? `${Math.floor(d / 30)}mo ago` : `${Math.floor(d / 365)}y ago`;
 };
 
-const featured = (cfg.featured || []).map((item) => {
+async function fetchRepoCommits(user, repoName, file) {
+  const numWeeks = 12;
+  const since = new Date(Date.now() - numWeeks * 7 * 864e5).toISOString();
+  // 1. Live GitHub API (handles GITHUB_TOKEN in Actions)
+  try {
+    const res = await fetch(
+      `https://api.github.com/repos/${user}/${repoName}/commits?since=${encodeURIComponent(since)}&per_page=100`,
+      { headers }
+    );
+    if (!res.ok) throw new Error(`GitHub API ${res.status} for ${repoName} commits`);
+    const list = await res.json();
+    const dates = list
+      .map((c) => c?.commit?.committer?.date || c?.commit?.author?.date)
+      .filter(Boolean);
+    writeFileSync(file, JSON.stringify(dates, null, 1));
+    return dates;
+  } catch (e) {
+    console.warn(`Commits API failed for ${repoName}:`, e.message);
+  }
+
+  // 2. Existing cache file
+  if (existsSync(file)) {
+    try {
+      return JSON.parse(readFileSync(file, "utf8"));
+    } catch {
+      // fall through
+    }
+  }
+
+  // 3. Seed from local sibling checkout if present (local offline builds)
+  const localRepo = `/home/pinefeast/Projects/${repoName}`;
+  if (existsSync(`${localRepo}/.git`)) {
+    try {
+      const out = execFileSync(
+        "git",
+        ["-C", localRepo, "log", `--since=${numWeeks * 7} days ago`, "--format=%cI"],
+        { encoding: "utf8" }
+      );
+      const dates = out.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+      writeFileSync(file, JSON.stringify(dates, null, 1));
+      return dates;
+    } catch {
+      // ignore
+    }
+  }
+  return [];
+}
+
+function bucketWeeks(dates, numWeeks = 12) {
+  const now = new Date();
+  now.setUTCHours(23, 59, 59, 999);
+  const weekMs = 7 * 864e5;
+  const startMs = now.getTime() - numWeeks * weekMs;
+  const bins = new Array(numWeeks).fill(0);
+  for (const iso of dates) {
+    const ms = new Date(iso).getTime();
+    if (!Number.isFinite(ms) || ms < startMs || ms > now.getTime()) continue;
+    const idx = Math.min(numWeeks - 1, Math.max(0, Math.floor((ms - startMs) / weekMs)));
+    bins[idx]++;
+  }
+  const monthFmt = (ms) =>
+    new Date(ms).toLocaleString("en-US", { month: "short", timeZone: "UTC" }).toLowerCase();
+  const labels = [
+    monthFmt(startMs),
+    monthFmt(startMs + (numWeeks * weekMs) / 2),
+    monthFmt(now.getTime()),
+  ];
+  return { bins, total: bins.reduce((a, b) => a + b, 0), labels };
+}
+
+const featured = [];
+for (const item of cfg.featured || []) {
   const repo = byName.get(item.name);
-  return {
+  const slug = item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const commitDates = await fetchRepoCommits(cfg.user, item.name, `data/commits-${slug}.json`);
+  const activity = bucketWeeks(commitDates, 12);
+  featured.push({
     ...item,
-    slug: item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+    slug,
     url: repo?.html_url || `https://github.com/${cfg.user}/${item.name}`,
     updated: repo ? ago(repo.pushed_at) : "github",
-  };
-});
+    activity,
+  });
+}
 
 // ---- SVG builders ----
 
@@ -248,15 +328,67 @@ const linkEmail = (t) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2
 <text x="26" y="17.5" font-size="13" font-weight="500" fill="${t.inkPrimary}">zakkithoriq@gmail.com</text>
 </svg>`;
 
-// Filled GitHub-native project container (zero leading dots, squares, pills, or icons)
-const projectCard = (t, item) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 126" width="468" height="126" role="img" aria-label="${esc(item.name)}: ${esc(item.summary)}">
-<style>text{font-family:${MONO}}</style>
-<rect x="0.75" y="0.75" width="466.5" height="124.5" rx="10" fill="${t.surface}" stroke="${t.hairline}" stroke-width="1.2"/>
-<text x="24" y="42" font-size="18.5" font-weight="600" fill="${t.inkPrimary}">${esc(item.name)}</text>
-<text x="24" y="69" font-size="13" fill="${t.inkSecondary}">${esc(clip(item.summary, 54))}</text>
-<text x="24" y="102" font-size="12" fill="${t.inkMuted}">${esc(item.lang)}</text>
-<text x="444" y="102" text-anchor="end" font-size="12" fill="${t.inkMuted}">${esc(item.updated)}</text>
+// Full-width alternating row: filled project card + transparent 12-week commit bar chart
+// with floating top-cap ripple animation. Never wraps on narrower GitHub README columns.
+const projectRow = (t, item, index) => {
+  const cardLeft = index % 2 === 0;
+  const cardX = cardLeft ? 0.75 : 469.25;
+  const cardW = 490;
+  const chartX = cardLeft ? 530 : 2;
+  const chartW = 428;
+
+  const { bins, total, labels } = item.activity;
+  const numWeeks = bins.length;
+  const maxCount = Math.max(1, ...bins);
+  const gap = 10;
+  const bw = (chartW - gap * (numWeeks - 1)) / numWeeks;
+  const baseY = 96;
+  const maxBarH = 50;
+
+  let bars = "";
+  let capCss = "";
+  for (let i = 0; i < numWeeks; i++) {
+    const c = bins[i];
+    const x = chartX + i * (bw + gap);
+    if (c === 0) {
+      bars += `<rect x="${x.toFixed(1)}" y="${baseY - 2}" width="${bw.toFixed(1)}" height="2" rx="1" fill="${t.inkFaint}" opacity="0.45"/>`;
+      continue;
+    }
+    const h = Math.max(8, Math.round(8 + (maxBarH - 8) * Math.pow(c / maxCount, 0.75)));
+    const isPeak = c >= maxCount * 0.75;
+    const fill = isPeak ? t.accent : c >= maxCount * 0.35 ? t.barMid : t.barLow;
+    const capFill = isPeak ? t.accent : t.inkPrimary;
+    const by = baseY - h;
+    const capY = by - 6.5;
+    bars += `<rect x="${x.toFixed(1)}" y="${by}" width="${bw.toFixed(1)}" height="${h}" rx="2" fill="${fill}"/>`;
+    bars += `<rect class="cap c${i}" x="${x.toFixed(1)}" y="${capY.toFixed(1)}" width="${bw.toFixed(1)}" height="2.6" rx="1" fill="${capFill}"/>`;
+    capCss += `.c${i}{animation-delay:${(i * 0.14).toFixed(2)}s}`;
+  }
+
+  const totalLabel = total === 1 ? "1 commit" : `${total} commits`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 126" width="960" height="126" role="img" aria-label="${esc(item.name)}: ${esc(item.summary)} (${totalLabel} in 12 weeks)">
+<style>
+text{font-family:${MONO}}
+.cap{animation:capWave 3.4s ease-in-out infinite;opacity:.76}
+${capCss}
+@keyframes capWave{0%,58%,100%{transform:translateY(0);opacity:.72}22%{transform:translateY(-4.5px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.cap{animation:none;transform:none;opacity:.9}}
+</style>
+<rect x="${cardX}" y="0.75" width="${cardW}" height="124.5" rx="10" fill="${t.surface}" stroke="${t.hairline}" stroke-width="1.2"/>
+<text x="${cardX + 24}" y="42" font-size="18.5" font-weight="600" fill="${t.inkPrimary}">${esc(item.name)}</text>
+<text x="${cardX + 24}" y="69" font-size="13" fill="${t.inkSecondary}">${esc(clip(item.summary, 52))}</text>
+<text x="${cardX + 24}" y="102" font-size="12" fill="${t.inkMuted}">${esc(item.lang)}</text>
+<text x="${cardX + cardW - 24}" y="102" text-anchor="end" font-size="12" fill="${t.inkMuted}">${esc(item.updated)}</text>
+<text x="${chartX}" y="20" font-size="11.5" fill="${t.inkMuted}">12w commits</text>
+<text x="${chartX + chartW}" y="20" text-anchor="end" font-size="11.5" fill="${t.inkMuted}">${esc(totalLabel)}</text>
+${bars}
+<line x1="${chartX}" y1="${baseY + 2}" x2="${chartX + chartW}" y2="${baseY + 2}" stroke="${t.hairline}" stroke-width="1"/>
+<text x="${chartX}" y="116" font-size="11" fill="${t.inkMuted}">${esc(labels[0])}</text>
+<text x="${(chartX + chartW / 2).toFixed(1)}" y="116" text-anchor="middle" font-size="11" fill="${t.inkMuted}">${esc(labels[1])}</text>
+<text x="${chartX + chartW}" y="116" text-anchor="end" font-size="11" fill="${t.inkMuted}">${esc(labels[2])}</text>
 </svg>`;
+};
 
 // ---- write ----
 mkdirSync("assets", { recursive: true });
@@ -269,9 +401,9 @@ for (const [k, t] of Object.entries(themes)) {
   writeFileSync(`assets/hero-${k}.svg`, hero(t));
   writeFileSync(`assets/link-linkedin-${k}.svg`, linkLinkedIn(t));
   writeFileSync(`assets/link-email-${k}.svg`, linkEmail(t));
-  for (const item of featured) {
-    writeFileSync(`assets/card-${item.slug}-${k}.svg`, projectCard(t, item));
-  }
+  featured.forEach((item, idx) => {
+    writeFileSync(`assets/row-${item.slug}-${k}.svg`, projectRow(t, item, idx));
+  });
   writeFileSync(
     `assets/contributions-${k}.svg`,
     renderSkyline3d(t, contributions, { weeks: 20, mono: MONO })
@@ -283,20 +415,20 @@ const linksHtml = [
   `<a href="mailto:zakkithoriq@gmail.com">${pic("link-email", "Email: zakkithoriq@gmail.com", 226)}</a>`,
 ].join("&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;");
 
-const cardTags = featured.map(
-  (item) => `<a href="${item.url}">${pic(`card-${item.slug}`, `${item.name}: ${item.summary}`, 444)}</a>`
-);
-const cardRows = [];
-for (let i = 0; i < cardTags.length; i += 2) {
-  cardRows.push(cardTags.slice(i, i + 2).join("&nbsp;&nbsp;"));
-}
-const cardsHtml = cardRows.join("<br />\n");
+const rowsHtml = featured
+  .map((item) => `<a href="${item.url}">${pic(`row-${item.slug}`, `${item.name}: ${item.summary}`, 900)}</a>`)
+  .join("<br /><br />\n");
 
 const out = readFileSync("README.tpl.md", "utf8")
   .replace("{{HERO}}", pic("hero", "Zakki Thoriq: small binaries, tactile terminals, and offline tools", 900))
   .replace("{{LINKS}}", linksHtml)
-  .replace("{{CARDS}}", cardsHtml)
+  .replace("{{ROWS}}", rowsHtml)
   .replace("{{CONTRIBUTIONS}}", pic("contributions", "20-week 3D contribution skyline", 900));
 
 writeFileSync("README.md", out);
-console.log("featured:", featured.map((f) => f.name).join(", "), "| contribDays:", contributions.length);
+console.log(
+  "featured:",
+  featured.map((f) => `${f.name}(${f.activity.total})`).join(", "),
+  "| contribDays:",
+  contributions.length
+);

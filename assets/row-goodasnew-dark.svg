@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 126" width="960" height="126" role="img" aria-label="GoodAsNew: Offline used-laptop hardware inspector (30 commits in 12 weeks)">
+<style>
+text{font-family:'DejaVu Sans Mono','Noto Sans Mono','Liberation Mono','Adwaita Mono','Cascadia Mono',ui-monospace,monospace}
+.cap{animation:capWave 3.4s ease-in-out infinite;opacity:.76}
+.c8{animation-delay:1.12s}.c9{animation-delay:1.26s}.c10{animation-delay:1.40s}
+@keyframes capWave{0%,58%,100%{transform:translateY(0);opacity:.72}22%{transform:translateY(-4.5px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.cap{animation:none;transform:none;opacity:.9}}
+</style>
+<rect x="0.75" y="0.75" width="490" height="124.5" rx="10" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+<text x="24.75" y="42" font-size="18.5" font-weight="600" fill="#E6EDF3">GoodAsNew</text>
+<text x="24.75" y="69" font-size="13" fill="#8B949E">Offline used-laptop hardware inspector</text>
+<text x="24.75" y="102" font-size="12" fill="#6E7681">Rust / Tauri</text>
+<text x="466.75" y="102" text-anchor="end" font-size="12" fill="#6E7681">today</text>
+<text x="530" y="20" font-size="11.5" fill="#6E7681">12w commits</text>
+<text x="958" y="20" text-anchor="end" font-size="11.5" fill="#6E7681">30 commits</text>
+<rect x="530.0" y="94" width="26.5" height="2" rx="1" fill="#3D444D" opacity="0.45"/><rect x="566.5" y="94" width="26.5" height="2" rx="1" fill="#3D444D" opacity="0.45"/><rect x="603.0" y="94" width="26.5" height="2" rx="1" fill="#3D444D" opacity="0.45"/><rect x="639.5" y="94" width="26.5" height="2" rx="1" fill="#3D444D" opacity="0.45"/><rect x="676.0" y="94" width="26.5" height="2" rx="1" fill="#3D444D" opacity="0.45"/><rect x="712.5" y="94" width="26.5" height="2" rx="1" fill="#3D444D" opacity="0.45"/><rect x="749.0" y="94" width="26.5" height="2" rx="1" fill="#3D444D" opacity="0.45"/><rect x="785.5" y="94" width="26.5" height="2" rx="1" fill="#3D444D" opacity="0.45"/><rect x="822.0" y="46" width="26.5" height="50" rx="2" fill="#E09145"/><rect class="cap c8" x="822.0" y="39.5" width="26.5" height="2.6" rx="1" fill="#E09145"/><rect x="858.5" y="68" width="26.5" height="28" rx="2" fill="#586270"/><rect class="cap c9" x="858.5" y="61.5" width="26.5" height="2.6" rx="1" fill="#E6EDF3"/><rect x="895.0" y="75" width="26.5" height="21" rx="2" fill="#303844"/><rect class="cap c10" x="895.0" y="68.5" width="26.5" height="2.6" rx="1" fill="#E6EDF3"/><rect x="931.5" y="94" width="26.5" height="2" rx="1" fill="#3D444D" opacity="0.45"/>
+<line x1="530" y1="98" x2="958" y2="98" stroke="#30363D" stroke-width="1"/>
+<text x="530" y="116" font-size="11" fill="#6E7681">oct</text>
+<text x="744.0" y="116" text-anchor="middle" font-size="11" fill="#6E7681">nov</text>
+<text x="958" y="116" text-anchor="end" font-size="11" fill="#6E7681">jan</text>
+</svg>

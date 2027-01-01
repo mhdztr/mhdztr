@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 126" width="960" height="126" role="img" aria-label="screencrag: Broken laptop LCD overlay simulator (3 commits in 12 weeks)">
+<style>
+text{font-family:'DejaVu Sans Mono','Noto Sans Mono','Liberation Mono','Adwaita Mono','Cascadia Mono',ui-monospace,monospace}
+.cap{animation:capWave 3.4s ease-in-out infinite;opacity:.76}
+.c10{animation-delay:1.40s}
+@keyframes capWave{0%,58%,100%{transform:translateY(0);opacity:.72}22%{transform:translateY(-4.5px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.cap{animation:none;transform:none;opacity:.9}}
+</style>
+<rect x="469.25" y="0.75" width="490" height="124.5" rx="10" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+<text x="493.25" y="42" font-size="18.5" font-weight="600" fill="#E6EDF3">screencrag</text>
+<text x="493.25" y="69" font-size="13" fill="#8B949E">Broken laptop LCD overlay simulator</text>
+<text x="493.25" y="102" font-size="12" fill="#6E7681">C / C#</text>
+<text x="935.25" y="102" text-anchor="end" font-size="12" fill="#6E7681">7d ago</text>
+<text x="2" y="20" font-size="11.5" fill="#6E7681">12w commits</text>
+<text x="430" y="20" text-anchor="end" font-size="11.5" fill="#6E7681">3 commits</text>
+<rect x="2.0" y="94" width="26.5" height="2" rx="1" fill="#3D444D" opacity="0.45"/><rect x="38.5" y="94" width="26.5" height="2" rx="1" fill="#3D444D" opacity="0.45"/><rect x="75.0" y="94" width="26.5" height="2" rx="1" fill="#3D444D" opacity="0.45"/><rect x="111.5" y="94" width="26.5" height="2" rx="1" fill="#3D444D" opacity="0.45"/><rect x="148.0" y="94" width="26.5" height="2" rx="1" fill="#3D444D" opacity="0.45"/><rect x="184.5" y="94" width="26.5" height="2" rx="1" fill="#3D444D" opacity="0.45"/><rect x="221.0" y="94" width="26.5" height="2" rx="1" fill="#3D444D" opacity="0.45"/><rect x="257.5" y="94" width="26.5" height="2" rx="1" fill="#3D444D" opacity="0.45"/><rect x="294.0" y="94" width="26.5" height="2" rx="1" fill="#3D444D" opacity="0.45"/><rect x="330.5" y="94" width="26.5" height="2" rx="1" fill="#3D444D" opacity="0.45"/><rect x="367.0" y="46" width="26.5" height="50" rx="2" fill="#E09145"/><rect class="cap c10" x="367.0" y="39.5" width="26.5" height="2.6" rx="1" fill="#E09145"/><rect x="403.5" y="94" width="26.5" height="2" rx="1" fill="#3D444D" opacity="0.45"/>
+<line x1="2" y1="98" x2="430" y2="98" stroke="#30363D" stroke-width="1"/>
+<text x="2" y="116" font-size="11" fill="#6E7681">oct</text>
+<text x="216.0" y="116" text-anchor="middle" font-size="11" fill="#6E7681">nov</text>
+<text x="430" y="116" text-anchor="end" font-size="11" fill="#6E7681">jan</text>
+</svg>

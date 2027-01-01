@@ -9,8 +9,10 @@
 
 <br /><br />
 
-<a href="https://github.com/mhdztr/smelt"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-smelt-dark.svg"><img src="assets/card-smelt-light.svg" alt="smelt: 20-format single-binary document converter" width="444"></picture></a>&nbsp;&nbsp;<a href="https://github.com/mhdztr/sweep"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-sweep-dark.svg"><img src="assets/card-sweep-light.svg" alt="sweep: Safety-first Linux storage cleaner" width="444"></picture></a><br />
-<a href="https://github.com/mhdztr/GoodAsNew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-goodasnew-dark.svg"><img src="assets/card-goodasnew-light.svg" alt="GoodAsNew: Offline used-laptop hardware inspector" width="444"></picture></a>&nbsp;&nbsp;<a href="https://github.com/mhdztr/screencrag"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-screencrag-dark.svg"><img src="assets/card-screencrag-light.svg" alt="screencrag: Broken laptop LCD overlay simulator" width="444"></picture></a>
+<a href="https://github.com/mhdztr/smelt"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/row-smelt-dark.svg"><img src="assets/row-smelt-light.svg" alt="smelt: 20-format single-binary document converter" width="900"></picture></a><br /><br />
+<a href="https://github.com/mhdztr/sweep"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/row-sweep-dark.svg"><img src="assets/row-sweep-light.svg" alt="sweep: Safety-first Linux storage cleaner" width="900"></picture></a><br /><br />
+<a href="https://github.com/mhdztr/GoodAsNew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/row-goodasnew-dark.svg"><img src="assets/row-goodasnew-light.svg" alt="GoodAsNew: Offline used-laptop hardware inspector" width="900"></picture></a><br /><br />
+<a href="https://github.com/mhdztr/screencrag"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/row-screencrag-dark.svg"><img src="assets/row-screencrag-light.svg" alt="screencrag: Broken laptop LCD overlay simulator" width="900"></picture></a>
 
 <br /><br />
 

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 126" width="960" height="126" role="img" aria-label="sweep: Safety-first Linux storage cleaner (110 commits in 12 weeks)">
+<style>
+text{font-family:'DejaVu Sans Mono','Noto Sans Mono','Liberation Mono','Adwaita Mono','Cascadia Mono',ui-monospace,monospace}
+.cap{animation:capWave 3.4s ease-in-out infinite;opacity:.76}
+.c1{animation-delay:0.14s}.c2{animation-delay:0.28s}.c3{animation-delay:0.42s}.c4{animation-delay:0.56s}.c5{animation-delay:0.70s}.c6{animation-delay:0.84s}.c7{animation-delay:0.98s}.c8{animation-delay:1.12s}.c9{animation-delay:1.26s}.c11{animation-delay:1.54s}
+@keyframes capWave{0%,58%,100%{transform:translateY(0);opacity:.72}22%{transform:translateY(-4.5px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.cap{animation:none;transform:none;opacity:.9}}
+</style>
+<rect x="469.25" y="0.75" width="490" height="124.5" rx="10" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1.2"/>
+<text x="493.25" y="42" font-size="18.5" font-weight="600" fill="#1F2328">sweep</text>
+<text x="493.25" y="69" font-size="13" fill="#59636E">Safety-first Linux storage cleaner</text>
+<text x="493.25" y="102" font-size="12" fill="#6E7781">Rust</text>
+<text x="935.25" y="102" text-anchor="end" font-size="12" fill="#6E7781">today</text>
+<text x="2" y="20" font-size="11.5" fill="#6E7781">12w commits</text>
+<text x="430" y="20" text-anchor="end" font-size="11.5" fill="#6E7781">110 commits</text>
+<rect x="2.0" y="94" width="26.5" height="2" rx="1" fill="#B8C0C9" opacity="0.45"/><rect x="38.5" y="53" width="26.5" height="43" rx="2" fill="#BC4C00"/><rect class="cap c1" x="38.5" y="46.5" width="26.5" height="2.6" rx="1" fill="#BC4C00"/><rect x="75.0" y="79" width="26.5" height="17" rx="2" fill="#C6CDD5"/><rect class="cap c2" x="75.0" y="72.5" width="26.5" height="2.6" rx="1" fill="#1F2328"/><rect x="111.5" y="49" width="26.5" height="47" rx="2" fill="#BC4C00"/><rect class="cap c3" x="111.5" y="42.5" width="26.5" height="2.6" rx="1" fill="#BC4C00"/><rect x="148.0" y="84" width="26.5" height="12" rx="2" fill="#C6CDD5"/><rect class="cap c4" x="148.0" y="77.5" width="26.5" height="2.6" rx="1" fill="#1F2328"/><rect x="184.5" y="84" width="26.5" height="12" rx="2" fill="#C6CDD5"/><rect class="cap c5" x="184.5" y="77.5" width="26.5" height="2.6" rx="1" fill="#1F2328"/><rect x="221.0" y="84" width="26.5" height="12" rx="2" fill="#C6CDD5"/><rect class="cap c6" x="221.0" y="77.5" width="26.5" height="2.6" rx="1" fill="#1F2328"/><rect x="257.5" y="76" width="26.5" height="20" rx="2" fill="#C6CDD5"/><rect class="cap c7" x="257.5" y="69.5" width="26.5" height="2.6" rx="1" fill="#1F2328"/><rect x="294.0" y="46" width="26.5" height="50" rx="2" fill="#BC4C00"/><rect class="cap c8" x="294.0" y="39.5" width="26.5" height="2.6" rx="1" fill="#BC4C00"/><rect x="330.5" y="49" width="26.5" height="47" rx="2" fill="#BC4C00"/><rect class="cap c9" x="330.5" y="42.5" width="26.5" height="2.6" rx="1" fill="#BC4C00"/><rect x="367.0" y="94" width="26.5" height="2" rx="1" fill="#B8C0C9" opacity="0.45"/><rect x="403.5" y="47" width="26.5" height="49" rx="2" fill="#BC4C00"/><rect class="cap c11" x="403.5" y="40.5" width="26.5" height="2.6" rx="1" fill="#BC4C00"/>
+<line x1="2" y1="98" x2="430" y2="98" stroke="#D0D7DE" stroke-width="1"/>
+<text x="2" y="116" font-size="11" fill="#6E7781">oct</text>
+<text x="216.0" y="116" text-anchor="middle" font-size="11" fill="#6E7781">nov</text>
+<text x="430" y="116" text-anchor="end" font-size="11" fill="#6E7781">jan</text>
+</svg>

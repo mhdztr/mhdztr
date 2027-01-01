@@ -9,7 +9,7 @@
 
 <br /><br />
 
-{{CARDS}}
+{{ROWS}}
 
 <br /><br />
 
